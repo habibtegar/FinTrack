@@ -133,6 +133,39 @@
 .ft-stat-card {
   position: relative;
   overflow: hidden;
+  cursor: default;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.ft-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--stat-accent, var(--ft-primary, #3478F6));
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.ft-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.09), 0 6px 14px -3px rgba(15, 23, 42, 0.04);
+  border-color: var(--ft-primary-border, #BFDBFE);
+  border-color: color-mix(in srgb, var(--stat-accent, #3478F6) 40%, var(--ft-border));
+}
+
+.ft-stat-card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .ft-stat-top {
@@ -148,6 +181,11 @@
   color: var(--ft-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  transition: color 0.2s ease;
+}
+
+.ft-stat-card:hover .ft-stat-title {
+  color: var(--ft-text-secondary);
 }
 
 .ft-stat-icon-wrap {
@@ -157,6 +195,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ft-stat-card:hover .ft-stat-icon-wrap {
+  transform: scale(1.1) rotate(4deg);
+  box-shadow: 0 6px 16px -2px rgba(15, 23, 42, 0.12);
 }
 
 .ft-stat-value {
@@ -165,6 +210,11 @@
   color: var(--ft-text-title);
   letter-spacing: -0.015em;
   line-height: 1.2;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ft-stat-card:hover .ft-stat-value {
+  transform: translateX(2px);
 }
 
 .ft-stat-bottom {

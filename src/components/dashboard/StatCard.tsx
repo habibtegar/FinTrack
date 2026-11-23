@@ -23,7 +23,11 @@ export const StatCard: React.FC<StatCardProps> = ({
   badgeType = 'neutral',
 }) => {
   return (
-    <Card className="ft-stat-card" padding="md">
+    <Card
+      className="ft-stat-card"
+      padding="md"
+      style={{ '--stat-accent': iconColor } as React.CSSProperties}
+    >
       <div className="ft-stat-top">
         <span className="ft-stat-title">{title}</span>
         <div

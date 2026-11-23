@@ -3,6 +3,7 @@ import React from 'react';
 interface CardProps {
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   title?: string;
   subtitle?: string;
   action?: React.ReactNode;
@@ -13,6 +14,7 @@ interface CardProps {
 export const Card: React.FC<CardProps> = ({
   children,
   className = '',
+  style,
   title,
   subtitle,
   action,
@@ -24,6 +26,7 @@ export const Card: React.FC<CardProps> = ({
   return (
     <div
       className={`ft-card ft-card-pad-${padding} ${onClick ? 'ft-card-clickable' : ''} ${className}`}
+      style={style}
       onClick={onClick}
     >
       {hasHeader && (
