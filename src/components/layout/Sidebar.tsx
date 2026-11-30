@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   ArrowLeftRight,
   CalendarDays,
+  Wallet,
   Tags,
   PieChart,
   Settings,
@@ -67,6 +68,11 @@ export const Sidebar: React.FC = () => {
       icon: <CalendarDays size={19} />,
     },
     {
+      id: 'accounts',
+      label: 'Rekening',
+      icon: <Wallet size={19} />,
+    },
+    {
       id: 'categories',
       label: 'Kategori',
       icon: <Tags size={19} />,
@@ -103,6 +109,12 @@ export const Sidebar: React.FC = () => {
       label: 'Kalender Transaksi',
       icon: <CalendarDays size={20} />,
       isActive: (tab) => tab === 'calendar',
+    },
+    {
+      id: 'accounts',
+      label: 'Rekening',
+      icon: <Wallet size={20} />,
+      isActive: (tab) => tab === 'accounts',
     },
     {
       id: 'analytics',

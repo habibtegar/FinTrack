@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import {
   ArrowUpRight,
   ArrowDownLeft,
+  ArrowLeftRight,
+  ArrowRight,
   Edit2,
   Trash2,
   Calendar,
@@ -22,6 +24,7 @@ interface TransactionListProps {
 export const TransactionList: React.FC<TransactionListProps> = ({ transactions }) => {
   const {
     categories,
+    accounts,
     userProfile,
     openEditTransactionModal,
     deleteTransaction,
@@ -33,6 +36,9 @@ export const TransactionList: React.FC<TransactionListProps> = ({ transactions }
 
   const categoryMap = new Map<string, (typeof categories)[0]>();
   categories.forEach((c) => categoryMap.set(c.id, c));
+
+  const accountMap = new Map<string, (typeof accounts)[0]>();
+  accounts.forEach((a) => accountMap.set(a.id, a));
 
   const handleDelete = () => {
     if (deletingTx) {
@@ -110,6 +116,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({ transactions }
             <tr>
               <th>Transaksi & Catatan</th>
               <th>Kategori</th>
+              <th>Rekening</th>
               <th>Tanggal</th>
               <th className="ft-th-right">Nominal</th>
               <th className="ft-th-center">Aksi</th>
@@ -117,11 +124,15 @@ export const TransactionList: React.FC<TransactionListProps> = ({ transactions }
           </thead>
           <tbody>
             {transactions.map((tx) => {
-              const cat = categoryMap.get(tx.categoryId);
+              const isTransfer = tx.type === 'transfer';
+              const cat = isTransfer ? null : categoryMap.get(tx.categoryId);
               const isIncome = tx.type === 'income';
-              const catColor = cat ? cat.color : '#64748B';
-              const catIcon = cat ? cat.icon : 'Tag';
-              const catName = cat ? cat.name : 'Lainnya';
+              const catColor = isTransfer ? '#3478F6' : cat ? cat.color : '#64748B';
+              const catIcon = isTransfer ? 'ArrowLeftRight' : cat ? cat.icon : 'Tag';
+              const catName = isTransfer ? 'Transfer Saldo' : cat ? cat.name : 'Lainnya';
+
+              const sourceAccount = accountMap.get(tx.accountId || '');
+              const destAccount = accountMap.get(tx.toAccountId || '');
 
               return (
                 <tr key={tx.id} className="ft-table-row">
@@ -135,7 +146,11 @@ export const TransactionList: React.FC<TransactionListProps> = ({ transactions }
                           color: catColor,
                         }}
                       >
-                        <CategoryIcon name={catIcon} size={18} />
+                        {isTransfer ? (
+                          <ArrowLeftRight size={18} />
+                        ) : (
+                          <CategoryIcon name={catIcon} size={18} />
+                        )}
                       </div>
                       <div className="ft-td-title-info">
                         <span className="ft-td-title">{tx.title}</span>
@@ -163,6 +178,32 @@ export const TransactionList: React.FC<TransactionListProps> = ({ transactions }
                     </span>
                   </td>
 
+                  {/* Account */}
+                  <td>
+                    {isTransfer ? (
+                      <div className="ft-td-transfer-accounts">
+                        <span className="ft-account-table-pill">
+                          {sourceAccount?.name || 'Asal'}
+                        </span>
+                        <ArrowRight size={12} className="text-slate-400" />
+                        <span className="ft-account-table-pill">
+                          {destAccount?.name || 'Tujuan'}
+                        </span>
+                      </div>
+                    ) : (
+                      <span
+                        className="ft-account-table-pill"
+                        style={{
+                          borderColor: `${sourceAccount?.color || '#3478F6'}30`,
+                          color: sourceAccount?.color || '#3478F6',
+                          backgroundColor: `${sourceAccount?.color || '#3478F6'}10`,
+                        }}
+                      >
+                        {sourceAccount?.name || 'Dompet Tunai'}
+                      </span>
+                    )}
+                  </td>
+
                   {/* Date */}
                   <td>
                     <div className="ft-td-date">
@@ -173,13 +214,19 @@ export const TransactionList: React.FC<TransactionListProps> = ({ transactions }
 
                   {/* Amount */}
                   <td className="ft-td-right">
-                    <span className={`ft-table-amount ${isIncome ? 'income' : 'expense'}`}>
-                      {isIncome ? (
+                    <span
+                      className={`ft-table-amount ${
+                        isTransfer ? 'transfer' : isIncome ? 'income' : 'expense'
+                      }`}
+                    >
+                      {isTransfer ? (
+                        <ArrowLeftRight size={14} className="ft-arrow-icon" />
+                      ) : isIncome ? (
                         <ArrowUpRight size={14} className="ft-arrow-icon" />
                       ) : (
                         <ArrowDownLeft size={14} className="ft-arrow-icon" />
                       )}
-                      {isIncome ? '+' : '-'}
+                      {isTransfer ? '' : isIncome ? '+' : '-'}
                       {formatCurrency(tx.amount, userProfile.currencySymbol)}
                     </span>
                   </td>
@@ -187,15 +234,17 @@ export const TransactionList: React.FC<TransactionListProps> = ({ transactions }
                   {/* Actions */}
                   <td className="ft-td-center">
                     <div className="ft-action-buttons">
-                      <button
-                        type="button"
-                        className="ft-action-btn ft-action-edit"
-                        onClick={() => openEditTransactionModal(tx)}
-                        title="Edit transaksi"
-                        aria-label={`Edit transaksi ${tx.title}`}
-                      >
-                        <Edit2 size={15} />
-                      </button>
+                      {!isTransfer && (
+                        <button
+                          type="button"
+                          className="ft-action-btn ft-action-edit"
+                          onClick={() => openEditTransactionModal(tx)}
+                          title="Edit transaksi"
+                          aria-label={`Edit transaksi ${tx.title}`}
+                        >
+                          <Edit2 size={15} />
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="ft-action-btn ft-action-delete"

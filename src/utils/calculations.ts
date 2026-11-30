@@ -1,6 +1,7 @@
 import type {
   Transaction,
   Category,
+  Account,
   MonthlySummary,
   CategorySummary,
   FinancialHealthInsight,
@@ -24,7 +25,7 @@ export function calculateTotals(transactions: Transaction[]) {
   for (const tx of transactions) {
     if (tx.type === 'income') {
       income += tx.amount;
-    } else {
+    } else if (tx.type === 'expense') {
       expense += tx.amount;
     }
   }
@@ -168,7 +169,7 @@ export function calculateMonthlySummaries(transactions: Transaction[], limitMont
       const current = map.get(key)!;
       if (tx.type === 'income') {
         current.income += tx.amount;
-      } else {
+      } else if (tx.type === 'expense') {
         current.expense += tx.amount;
       }
     }
@@ -275,6 +276,13 @@ export function filterAndSortTransactions(
     // Category filter
     if (options.categoryId && options.categoryId !== 'all' && t.categoryId !== options.categoryId) {
       return false;
+    }
+
+    // Account filter
+    if (options.accountId && options.accountId !== 'all') {
+      if (t.accountId !== options.accountId && t.toAccountId !== options.accountId) {
+        return false;
+      }
     }
 
     // Month filter
@@ -645,3 +653,73 @@ export function generateFinancialInsights(
 
   return insights;
 }
+
+export interface AccountBalanceDetails {
+  initialBalance: number;
+  income: number;
+  expense: number;
+  transferIn: number;
+  transferOut: number;
+  currentBalance: number;
+  transactionCount: number;
+}
+
+/**
+ * Calculate balance for a specific account based on transactions
+ * Formula: Saldo saat ini = Saldo awal + Pemasukan - Pengeluaran + Transfer Masuk - Transfer Keluar
+ */
+export function calculateAccountBalance(
+  account: Account,
+  transactions: Transaction[]
+): AccountBalanceDetails {
+  let income = 0;
+  let expense = 0;
+  let transferIn = 0;
+  let transferOut = 0;
+  let count = 0;
+
+  for (const tx of transactions) {
+    if (tx.type === 'income' && tx.accountId === account.id) {
+      income += tx.amount;
+      count++;
+    } else if (tx.type === 'expense' && tx.accountId === account.id) {
+      expense += tx.amount;
+      count++;
+    } else if (tx.type === 'transfer') {
+      if (tx.accountId === account.id) {
+        transferOut += tx.amount;
+        count++;
+      }
+      if (tx.toAccountId === account.id) {
+        transferIn += tx.amount;
+        count++;
+      }
+    }
+  }
+
+  const currentBalance = account.initialBalance + income - expense + transferIn - transferOut;
+
+  return {
+    initialBalance: account.initialBalance,
+    income,
+    expense,
+    transferIn,
+    transferOut,
+    currentBalance,
+    transactionCount: count,
+  };
+}
+
+/**
+ * Calculate total balance across all accounts
+ */
+export function calculateTotalAccountsBalance(
+  accounts: Account[],
+  transactions: Transaction[]
+): number {
+  return accounts.reduce((sum, acc) => {
+    const stats = calculateAccountBalance(acc, transactions);
+    return sum + stats.currentBalance;
+  }, 0);
+}
+

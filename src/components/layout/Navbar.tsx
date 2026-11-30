@@ -18,6 +18,10 @@ const TAB_TITLES: Record<string, { title: string; subtitle: string }> = {
     title: 'Kalender Transaksi',
     subtitle: 'Pantau arus kas harian dan rincian transaksi bulanan',
   },
+  accounts: {
+    title: 'Rekening Saya',
+    subtitle: 'Kelola dompet tunai, rekening bank, dan saldo e-wallet Anda',
+  },
   categories: {
     title: 'Manajemen Kategori',
     subtitle: 'Atur kategori belanja dan sumber pemasukan sesuai kebutuhan',

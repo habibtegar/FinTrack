@@ -5,6 +5,7 @@ import { Navbar } from './Navbar';
 import { DashboardPage } from '../../pages/DashboardPage';
 import { TransactionsPage } from '../../pages/TransactionsPage';
 import { CalendarPage } from '../../pages/CalendarPage';
+import { AccountsPage } from '../../pages/AccountsPage';
 import { CategoriesPage } from '../../pages/CategoriesPage';
 import { AnalyticsPage } from '../../pages/AnalyticsPage';
 import { SettingsPage } from '../../pages/SettingsPage';
@@ -22,6 +23,8 @@ export const Layout: React.FC = () => {
         return <TransactionsPage />;
       case 'calendar':
         return <CalendarPage />;
+      case 'accounts':
+        return <AccountsPage />;
       case 'categories':
         return <CategoriesPage />;
       case 'analytics':

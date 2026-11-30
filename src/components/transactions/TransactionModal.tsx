@@ -23,12 +23,18 @@ const TransactionForm: React.FC<TransactionFormProps> = ({ editingTransaction, o
     addTransaction,
     updateTransaction,
     categories,
+    accounts,
+    getAccountStats,
     userProfile,
   } = useFinance();
 
   const [type, setType] = useState<TransactionType>(editingTransaction ? editingTransaction.type : 'expense');
   const [title, setTitle] = useState(editingTransaction ? editingTransaction.title : '');
   const [amountStr, setAmountStr] = useState(editingTransaction ? editingTransaction.amount.toString() : '');
+  const [accountId, setAccountId] = useState<string>(() => {
+    if (editingTransaction?.accountId) return editingTransaction.accountId;
+    return accounts[0]?.id || '';
+  });
   const [categoryId, setCategoryId] = useState(() => {
     if (editingTransaction) return editingTransaction.categoryId;
     const firstExpense = categories.find((c) => c.type === 'expense');
@@ -89,6 +95,7 @@ const TransactionForm: React.FC<TransactionFormProps> = ({ editingTransaction, o
         amount: parsedAmount,
         type,
         categoryId,
+        accountId: accountId || undefined,
         date,
         notes: notes.trim() || undefined,
       });
@@ -98,6 +105,7 @@ const TransactionForm: React.FC<TransactionFormProps> = ({ editingTransaction, o
         amount: parsedAmount,
         type,
         categoryId,
+        accountId: accountId || undefined,
         date,
         notes: notes.trim() || undefined,
       });
@@ -180,6 +188,31 @@ const TransactionForm: React.FC<TransactionFormProps> = ({ editingTransaction, o
         )}
         {errors.amount && <span className="ft-form-error">{errors.amount}</span>}
       </div>
+
+      {/* Account Selector */}
+      {accounts.length > 0 && (
+        <div className="ft-form-group">
+          <label htmlFor="tx-account" className="ft-label">
+            Rekening / Sumber Dana <span className="ft-required">*</span>
+          </label>
+          <select
+            id="tx-account"
+            className="ft-select"
+            value={accountId}
+            onChange={(e) => setAccountId(e.target.value)}
+          >
+            {accounts.map((acc) => {
+              const stats = getAccountStats(acc.id);
+              const bal = stats ? stats.currentBalance : acc.initialBalance;
+              return (
+                <option key={acc.id} value={acc.id}>
+                  {acc.name} ({formatCurrency(bal, userProfile.currencySymbol)})
+                </option>
+              );
+            })}
+          </select>
+        </div>
+      )}
 
       {/* Row for Category & Date */}
       <div className="ft-form-row">

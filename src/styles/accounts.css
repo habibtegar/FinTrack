@@ -1,0 +1,1181 @@
+/* ==========================================================================
+   FinTrack - Multi Rekening (Accounts) Stylesheet
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Accounts Page Hero Card
+   -------------------------------------------------------------------------- */
+.ft-accounts-hero-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 100%);
+  border: 1px solid #dbeafe;
+  border-radius: var(--ft-radius-lg, 16px);
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 18px rgba(52, 120, 246, 0.06);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+[data-theme='dark'] .ft-accounts-hero-card {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-color: #334155;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.ft-accounts-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.ft-accounts-hero-icon-bubble {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: rgba(52, 120, 246, 0.12);
+  color: var(--ft-primary, #3478f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(52, 120, 246, 0.2);
+}
+
+.ft-accounts-hero-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ft-accounts-hero-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ft-hero-stat-badge {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+[data-theme='dark'] .ft-hero-stat-badge {
+  color: #94a3b8;
+}
+
+.ft-hero-count-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: rgba(52, 120, 246, 0.1);
+  color: var(--ft-primary, #3478f6);
+  border: 1px solid rgba(52, 120, 246, 0.2);
+}
+
+.ft-accounts-hero-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ft-text-primary, #0f172a);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+[data-theme='dark'] .ft-accounts-hero-amount {
+  color: #f8fafc;
+}
+
+.ft-accounts-hero-note {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+}
+
+[data-theme='dark'] .ft-accounts-hero-note {
+  color: #94a3b8;
+}
+
+.ft-accounts-hero-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ft-hero-quick-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+[data-theme='dark'] .ft-hero-quick-action {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.ft-hero-quick-action:hover:not(:disabled) {
+  border-color: var(--ft-primary, #3478f6);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 120, 246, 0.12);
+}
+
+.ft-hero-quick-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ft-quick-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ft-quick-icon.transfer {
+  background-color: rgba(52, 120, 246, 0.1);
+  color: var(--ft-primary, #3478f6);
+}
+
+.ft-quick-icon.add {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.ft-quick-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-quick-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ft-text-primary, #0f172a);
+}
+
+[data-theme='dark'] .ft-quick-title {
+  color: #f8fafc;
+}
+
+.ft-quick-desc {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   Accounts Section & Grid
+   -------------------------------------------------------------------------- */
+.ft-accounts-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ft-accounts-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.ft-accounts-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ft-text-primary, #0f172a);
+  margin: 0 0 4px 0;
+}
+
+[data-theme='dark'] .ft-accounts-section-title {
+  color: #f8fafc;
+}
+
+.ft-accounts-section-desc {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.ft-accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Account Card
+   -------------------------------------------------------------------------- */
+.ft-account-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--ft-radius-lg, 16px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+}
+
+[data-theme='dark'] .ft-account-card {
+  background-color: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ft-account-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ft-primary, #3478f6);
+  box-shadow: 0 6px 20px rgba(52, 120, 246, 0.12);
+}
+
+.ft-account-card:focus-visible {
+  border-color: var(--ft-primary, #3478f6);
+  box-shadow: 0 0 0 3px rgba(52, 120, 246, 0.25);
+}
+
+.ft-account-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.ft-account-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.ft-account-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+
+.ft-account-card-name-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ft-account-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ft-account-type-badge {
+  font-size: 0.725rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid;
+  line-height: 1.2;
+}
+
+.ft-badge-default {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background-color: rgba(52, 120, 246, 0.12);
+  color: var(--ft-primary, #3478f6);
+  border: 1px solid rgba(52, 120, 246, 0.25);
+  line-height: 1.2;
+}
+
+.ft-account-card-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ft-text-primary, #0f172a);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme='dark'] .ft-account-card-name {
+  color: #f8fafc;
+}
+
+.ft-account-card-balance-box {
+  padding: 12px 14px;
+  background-color: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+}
+
+[data-theme='dark'] .ft-account-card-balance-box {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+.ft-account-card-balance-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.ft-account-card-balance-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ft-text-primary, #0f172a);
+  letter-spacing: -0.01em;
+}
+
+[data-theme='dark'] .ft-account-card-balance-value {
+  color: #f8fafc;
+}
+
+.ft-account-card-mini-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 4px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+[data-theme='dark'] .ft-account-card-mini-stats {
+  border-top-color: #334155;
+}
+
+.ft-card-mini-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ft-mini-stat-label {
+  font-size: 0.725rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ft-mini-stat-val {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ft-text-primary, #0f172a);
+}
+
+[data-theme='dark'] .ft-mini-stat-val {
+  color: #e2e8f0;
+}
+
+.ft-account-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.ft-account-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  font-size: 0.775rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: transparent;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+[data-theme='dark'] .ft-account-card-btn {
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+.ft-account-card-btn:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+[data-theme='dark'] .ft-account-card-btn:hover:not(:disabled) {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.ft-account-card-btn.detail:hover {
+  background-color: rgba(52, 120, 246, 0.08);
+  border-color: var(--ft-primary, #3478f6);
+  color: var(--ft-primary, #3478f6);
+}
+
+.ft-account-card-btn.transfer:hover {
+  background-color: rgba(16, 185, 129, 0.08);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.ft-account-card-btn.delete {
+  margin-left: auto;
+  color: #94a3b8;
+  padding: 6px 8px;
+}
+
+.ft-account-card-btn.delete:hover:not(:disabled) {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+.ft-account-card-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Account Modal Forms & Previews
+   -------------------------------------------------------------------------- */
+.ft-account-type-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.ft-account-type-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+[data-theme='dark'] .ft-account-type-pill {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+.ft-account-type-pill.active {
+  background-color: rgba(52, 120, 246, 0.1);
+  border-color: var(--ft-primary, #3478f6);
+  color: var(--ft-primary, #3478f6);
+}
+
+.ft-account-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+[data-theme='dark'] .ft-account-preview-card {
+  background-color: #1e293b;
+}
+
+.ft-account-preview-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ft-account-preview-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-account-preview-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ft-text-primary, #0f172a);
+}
+
+[data-theme='dark'] .ft-account-preview-name {
+  color: #f8fafc;
+}
+
+.ft-account-preview-type {
+  font-size: 0.775rem;
+  color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   Transfer Modal Flow & Simulation
+   -------------------------------------------------------------------------- */
+.ft-transfer-accounts-flow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ft-transfer-account-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ft-transfer-swap-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 22px;
+}
+
+.ft-transfer-swap-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+[data-theme='dark'] .ft-transfer-swap-btn {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+.ft-transfer-swap-btn:hover {
+  background-color: rgba(52, 120, 246, 0.1);
+  border-color: var(--ft-primary, #3478f6);
+  color: var(--ft-primary, #3478f6);
+  transform: rotate(180deg);
+}
+
+.ft-transfer-balance-sub {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.ft-transfer-simulation-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-theme='dark'] .ft-transfer-simulation-card {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.ft-simulation-title {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ft-simulation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ft-simulation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ft-simulation-acc-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--ft-text-primary, #0f172a);
+}
+
+[data-theme='dark'] .ft-simulation-acc-head {
+  color: #f8fafc;
+}
+
+.ft-simulation-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ft-simulation-change {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.ft-simulation-change.decrease strong {
+  color: #dc2626;
+}
+
+.ft-simulation-change.increase strong {
+  color: #10b981;
+}
+
+/* --------------------------------------------------------------------------
+   Account Detail View
+   -------------------------------------------------------------------------- */
+.ft-account-detail-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ft-account-detail-top-nav {
+  display: flex;
+  align-items: center;
+}
+
+.ft-account-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+[data-theme='dark'] .ft-account-back-btn {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+.ft-account-back-btn:hover {
+  background-color: #f1f5f9;
+  color: var(--ft-primary, #3478f6);
+  border-color: var(--ft-primary, #3478f6);
+}
+
+[data-theme='dark'] .ft-account-back-btn:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.ft-account-detail-header-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--ft-radius-lg, 16px);
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+[data-theme='dark'] .ft-account-detail-header-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.ft-account-detail-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ft-account-detail-icon-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+
+.ft-account-detail-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ft-account-detail-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-account-badge {
+  font-size: 0.775rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid;
+}
+
+.ft-account-detail-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ft-text-primary, #0f172a);
+  margin: 0;
+  line-height: 1.2;
+}
+
+[data-theme='dark'] .ft-account-detail-name {
+  color: #f8fafc;
+}
+
+.ft-account-detail-meta {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.ft-account-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ft-account-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ft-account-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.ft-account-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme='dark'] .ft-account-stat-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.ft-account-stat-card.primary {
+  background: linear-gradient(135deg, rgba(52, 120, 246, 0.08) 0%, rgba(52, 120, 246, 0.02) 100%);
+  border-color: rgba(52, 120, 246, 0.3);
+}
+
+[data-theme='dark'] .ft-account-stat-card.primary {
+  background: linear-gradient(135deg, rgba(52, 120, 246, 0.2) 0%, rgba(52, 120, 246, 0.05) 100%);
+  border-color: rgba(52, 120, 246, 0.4);
+}
+
+.ft-account-stat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ft-account-stat-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.ft-stat-mini-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ft-stat-mini-icon.income {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.ft-stat-mini-icon.expense {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.ft-stat-mini-icon.transfer {
+  background-color: rgba(52, 120, 246, 0.12);
+  color: var(--ft-primary, #3478f6);
+}
+
+.ft-account-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ft-text-primary, #0f172a);
+  letter-spacing: -0.01em;
+}
+
+[data-theme='dark'] .ft-account-stat-value {
+  color: #f8fafc;
+}
+
+.ft-account-stat-sub {
+  font-size: 0.775rem;
+  color: #64748b;
+}
+
+/* History in Account Detail */
+.ft-account-history-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--ft-radius-lg, 16px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme='dark'] .ft-account-history-section {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.ft-account-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ft-account-history-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ft-account-history-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ft-text-primary, #0f172a);
+  margin: 0;
+}
+
+[data-theme='dark'] .ft-account-history-title {
+  color: #f8fafc;
+}
+
+.ft-account-history-count {
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.ft-account-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ft-account-tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ft-account-tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  transition: all 0.15s ease;
+}
+
+[data-theme='dark'] .ft-account-tx-item {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+.ft-account-tx-item:hover {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] .ft-account-tx-item:hover {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.ft-account-tx-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ft-account-tx-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ft-account-tx-icon-badge.income {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.ft-account-tx-icon-badge.expense {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.ft-account-tx-icon-badge.transfer-in {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.ft-account-tx-icon-badge.transfer-out {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.ft-account-tx-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ft-account-tx-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-account-tx-title {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--ft-text-primary, #0f172a);
+}
+
+[data-theme='dark'] .ft-account-tx-title {
+  color: #f8fafc;
+}
+
+.ft-tx-type-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1.2;
+}
+
+.ft-tx-type-pill.income,
+.ft-tx-type-pill.transfer-in {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.ft-tx-type-pill.expense,
+.ft-tx-type-pill.transfer-out {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.ft-account-tx-sub {
+  font-size: 0.775rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ft-account-tx-sub span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ft-account-tx-amount {
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ft-account-tx-amount.income {
+  color: #10b981;
+}
+
+.ft-account-tx-amount.expense {
+  color: #ef4444;
+}
+
+/* --------------------------------------------------------------------------
+   Table & Global Integration Pills
+   -------------------------------------------------------------------------- */
+.ft-account-table-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ft-td-transfer-accounts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ft-pill-transfer {
+  color: var(--ft-primary, #3478f6);
+}
+
+.ft-pill-transfer.active {
+  background-color: var(--ft-primary, #3478f6);
+  color: #ffffff;
+}
+
+.ft-table-amount.transfer {
+  color: var(--ft-primary, #3478f6);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Responsive Rules (320px - 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .ft-accounts-hero-card {
+    padding: 18px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .ft-accounts-hero-right {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .ft-hero-quick-action {
+    width: 100%;
+  }
+
+  .ft-accounts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ft-transfer-accounts-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ft-transfer-swap-col {
+    padding-top: 0;
+    margin: -4px 0;
+  }
+
+  .ft-simulation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ft-account-type-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ft-account-detail-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ft-account-detail-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .ft-account-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ft-account-history-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ft-account-filter-bar {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

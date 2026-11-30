@@ -19,6 +19,7 @@ export const TransactionFilter: React.FC<TransactionFilterProps> = ({
     setFilterOptions,
     resetFilterOptions,
     categories,
+    accounts,
     transactions,
   } = useFinance();
 
@@ -37,6 +38,7 @@ export const TransactionFilter: React.FC<TransactionFilterProps> = ({
     filterOptions.search !== '' ||
     filterOptions.type !== 'all' ||
     filterOptions.categoryId !== 'all' ||
+    (Boolean(filterOptions.accountId) && filterOptions.accountId !== 'all') ||
     filterOptions.month !== 'all' ||
     filterOptions.sortBy !== 'date-desc';
 
@@ -89,12 +91,39 @@ export const TransactionFilter: React.FC<TransactionFilterProps> = ({
           >
             Pengeluaran
           </button>
+          <button
+            type="button"
+            className={`ft-pill-btn ft-pill-transfer ${filterOptions.type === 'transfer' ? 'active' : ''}`}
+            onClick={() => setFilterOptions({ type: 'transfer' })}
+          >
+            Transfer
+          </button>
         </div>
       </div>
 
       {/* Bottom Filter Controls */}
       <div className="ft-tx-filter-bottom">
         <div className="ft-filter-selects">
+          {/* Account Dropdown */}
+          {accounts.length > 0 && (
+            <div className="ft-filter-select-item">
+              <span className="ft-filter-select-label">Rekening:</span>
+              <select
+                aria-label="Filter berdasarkan rekening"
+                className="ft-mini-select"
+                value={filterOptions.accountId || 'all'}
+                onChange={(e) => setFilterOptions({ accountId: e.target.value })}
+              >
+                <option value="all">Semua Rekening</option>
+                {accounts.map((acc) => (
+                  <option key={acc.id} value={acc.id}>
+                    {acc.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
           {/* Custom Category Dropdown */}
           <div className="ft-filter-select-item">
             <span className="ft-filter-select-label">Kategori:</span>

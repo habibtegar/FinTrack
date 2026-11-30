@@ -2,11 +2,13 @@
  * LocalStorage management utilities for FinTrack
  * Handles per-user data isolation and demo account retention
  */
-import type { Category, Transaction, UserProfile } from '../types/finance';
+import type { Category, Transaction, UserProfile, Account } from '../types/finance';
 import {
   INITIAL_CATEGORIES,
   INITIAL_TRANSACTIONS,
   INITIAL_USER_PROFILE,
+  INITIAL_ACCOUNTS,
+  DEFAULT_USER_ACCOUNT,
 } from '../data/initialData';
 
 export const DEMO_USER_ID = 'user-demo-1';
@@ -15,6 +17,7 @@ export const DEMO_USER_ID = 'user-demo-1';
 export const LEGACY_STORAGE_KEYS = {
   TRANSACTIONS: 'fintrack_transactions_v1',
   CATEGORIES: 'fintrack_categories_v1',
+  ACCOUNTS: 'fintrack_accounts_v1',
   PROFILE: 'fintrack_user_profile_v1',
   HAS_INITIALIZED: 'fintrack_initialized_v1',
 } as const;
@@ -22,6 +25,7 @@ export const LEGACY_STORAGE_KEYS = {
 export const getUserStorageKeys = (userId: string) => ({
   TRANSACTIONS: `fintrack_${userId}_transactions_v1`,
   CATEGORIES: `fintrack_${userId}_categories_v1`,
+  ACCOUNTS: `fintrack_${userId}_accounts_v1`,
   PROFILE: `fintrack_${userId}_profile_v1`,
   HAS_INITIALIZED: `fintrack_${userId}_initialized_v1`,
 });
@@ -71,10 +75,28 @@ export function removeFromStorage(key: string): void {
  */
 export function loadUserTransactions(userId: string): Transaction[] {
   const keys = getUserStorageKeys(userId);
+  const defaultAccountId = userId === DEMO_USER_ID ? 'acc-1' : `acc-${userId}-default`;
+
+  const migrateTransactions = (txList: Transaction[]): Transaction[] => {
+    let hasChanges = false;
+    const migrated = txList.map((tx) => {
+      if (!tx.accountId) {
+        hasChanges = true;
+        return { ...tx, accountId: defaultAccountId };
+      }
+      return tx;
+    });
+    if (hasChanges) {
+      saveToStorage(keys.TRANSACTIONS, migrated);
+    }
+    return migrated;
+  };
+
   const userRaw = localStorage.getItem(keys.TRANSACTIONS);
   if (userRaw) {
     try {
-      return JSON.parse(userRaw) as Transaction[];
+      const parsed = JSON.parse(userRaw) as Transaction[];
+      return migrateTransactions(parsed);
     } catch {
       return [];
     }
@@ -86,20 +108,73 @@ export function loadUserTransactions(userId: string): Transaction[] {
     if (legacyRaw) {
       try {
         const legacyData = JSON.parse(legacyRaw) as Transaction[];
-        // Seed the user key
-        saveToStorage(keys.TRANSACTIONS, legacyData);
-        return legacyData;
+        const migrated = migrateTransactions(legacyData);
+        saveToStorage(keys.TRANSACTIONS, migrated);
+        return migrated;
       } catch {
         // Fallback below
       }
     }
     // Save demo initial data
-    saveToStorage(keys.TRANSACTIONS, INITIAL_TRANSACTIONS);
-    return INITIAL_TRANSACTIONS;
+    const migratedInitial = migrateTransactions(INITIAL_TRANSACTIONS);
+    saveToStorage(keys.TRANSACTIONS, migratedInitial);
+    return migratedInitial;
   }
 
   // Non-demo / newly registered users ALWAYS start with 0 transactions (Rp0)
   return [];
+}
+
+/**
+ * Load user accounts:
+ * - Demo user: loads INITIAL_ACCOUNTS (Dompet Tunai, Rekening BCA, GoPay)
+ * - Registered user: loads saved accounts or creates default 'Dompet Tunai'
+ */
+export function loadUserAccounts(userId: string): Account[] {
+  const keys = getUserStorageKeys(userId);
+  const userRaw = localStorage.getItem(keys.ACCOUNTS);
+  if (userRaw) {
+    try {
+      const parsed = JSON.parse(userRaw) as Account[];
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    } catch {
+      // Continue to fallback
+    }
+  }
+
+  if (userId === DEMO_USER_ID) {
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEYS.ACCOUNTS);
+    if (legacyRaw) {
+      try {
+        const legacyAccounts = JSON.parse(legacyRaw) as Account[];
+        if (Array.isArray(legacyAccounts) && legacyAccounts.length > 0) {
+          saveToStorage(keys.ACCOUNTS, legacyAccounts);
+          return legacyAccounts;
+        }
+      } catch {
+        // Fallback below
+      }
+    }
+    saveToStorage(keys.ACCOUNTS, INITIAL_ACCOUNTS);
+    return INITIAL_ACCOUNTS;
+  }
+
+  const defaultAccount: Account = {
+    ...DEFAULT_USER_ACCOUNT,
+    id: `acc-${userId}-default`,
+  };
+  saveToStorage(keys.ACCOUNTS, [defaultAccount]);
+  return [defaultAccount];
+}
+
+/**
+ * Save user accounts
+ */
+export function saveUserAccounts(userId: string, accounts: Account[]): boolean {
+  const keys = getUserStorageKeys(userId);
+  return saveToStorage(keys.ACCOUNTS, accounts);
 }
 
 /**

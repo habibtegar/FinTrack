@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useMemo, useCall
 import type {
   Transaction,
   Category,
+  Account,
   UserProfile,
   NavigationTab,
   ToastNotification,
@@ -13,14 +14,18 @@ import {
   INITIAL_CATEGORIES,
   INITIAL_TRANSACTIONS,
   INITIAL_USER_PROFILE,
+  INITIAL_ACCOUNTS,
+  DEFAULT_USER_ACCOUNT,
 } from '../data/initialData';
 import {
   DEMO_USER_ID,
   loadUserTransactions,
   loadUserCategories,
+  loadUserAccounts,
   loadUserProfile,
   saveUserTransactions,
   saveUserCategories,
+  saveUserAccounts,
   saveUserProfile,
   clearUserData,
 } from '../utils/storage';
@@ -30,12 +35,17 @@ import {
   calculateMonthlySummaries,
   calculateFinancialHealth,
   filterAndSortTransactions,
+  calculateAccountBalance,
+  calculateTotalAccountsBalance,
 } from '../utils/calculations';
+import type { AccountBalanceDetails } from '../utils/calculations';
+import { formatCurrency } from '../utils/formatters';
 
 interface FinanceContextType {
   // Data
   transactions: Transaction[];
   categories: Category[];
+  accounts: Account[];
   userProfile: UserProfile;
   currentTab: NavigationTab;
   isMobileSidebarOpen: boolean;
@@ -48,6 +58,7 @@ interface FinanceContextType {
 
   // Derived Calculations
   totals: { income: number; expense: number; balance: number };
+  totalAccountsBalance: number;
   monthlySummaries: MonthlySummary[];
   healthInsight: FinancialHealthInsight;
   filteredTransactions: Transaction[];
@@ -66,6 +77,18 @@ interface FinanceContextType {
   addCategory: (category: Omit<Category, 'id'>) => void;
   updateCategory: (id: string, category: Partial<Category>) => void;
   deleteCategory: (id: string, reassignToId?: string) => { success: boolean; message: string };
+
+  addAccount: (account: Omit<Account, 'id' | 'createdAt'>) => void;
+  updateAccount: (id: string, updates: Partial<Account>) => void;
+  deleteAccount: (id: string) => { success: boolean; message: string };
+  transferBetweenAccounts: (transferData: {
+    fromAccountId: string;
+    toAccountId: string;
+    amount: number;
+    date: string;
+    notes?: string;
+  }) => { success: boolean; message: string };
+  getAccountStats: (accountId: string) => AccountBalanceDetails | null;
 
   updateUserProfile: (profile: Partial<UserProfile>) => void;
   setFilterOptions: (options: Partial<TransactionFilterOptions>) => void;
@@ -87,6 +110,7 @@ const DEFAULT_FILTERS: TransactionFilterOptions = {
   search: '',
   type: 'all',
   categoryId: 'all',
+  accountId: 'all',
   month: 'all',
   sortBy: 'date-desc',
 };
@@ -102,6 +126,10 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const [categories, setCategories] = useState<Category[]>(() => {
     return loadUserCategories(userId);
+  });
+
+  const [accounts, setAccounts] = useState<Account[]>(() => {
+    return loadUserAccounts(userId);
   });
 
   const [userProfile, setUserProfile] = useState<UserProfile>(() => {
@@ -124,6 +152,10 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   useEffect(() => {
     saveUserCategories(userId, categories);
   }, [userId, categories]);
+
+  useEffect(() => {
+    saveUserAccounts(userId, accounts);
+  }, [userId, accounts]);
 
   useEffect(() => {
     saveUserProfile(userId, userProfile);
@@ -276,6 +308,138 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     [transactions, addToast]
   );
 
+  // Account CRUD
+  const addAccount = useCallback(
+    (acc: Omit<Account, 'id' | 'createdAt'>) => {
+      const newAccount: Account = {
+        ...acc,
+        id: `acc-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        createdAt: new Date().toISOString(),
+      };
+      setAccounts((prev) => [...prev, newAccount]);
+      addToast('Rekening Ditambahkan', `Rekening "${acc.name}" berhasil dibuat.`);
+    },
+    [addToast]
+  );
+
+  const updateAccount = useCallback(
+    (id: string, updates: Partial<Account>) => {
+      setAccounts((prev) =>
+        prev.map((acc) => (acc.id === id ? { ...acc, ...updates } : acc))
+      );
+      addToast('Rekening Diperbarui', 'Perubahan data rekening berhasil disimpan.');
+    },
+    [addToast]
+  );
+
+  const deleteAccount = useCallback(
+    (id: string): { success: boolean; message: string } => {
+      if (accounts.length <= 1) {
+        addToast('Gagal Menghapus', 'Anda harus memiliki minimal satu rekening aktif.', 'warning');
+        return { success: false, message: 'Minimal harus memiliki satu rekening aktif.' };
+      }
+
+      const target = accounts.find((a) => a.id === id);
+      if (!target) {
+        return { success: false, message: 'Rekening tidak ditemukan.' };
+      }
+
+      const linkedCount = transactions.filter(
+        (t) => t.accountId === id || t.toAccountId === id
+      ).length;
+
+      if (linkedCount > 0) {
+        addToast(
+          'Rekening Masih Digunakan',
+          `Rekening "${target.name}" masih terhubung dengan ${linkedCount} transaksi. Harap hapus atau ubah rekening transaksi terkait terlebih dahulu.`,
+          'warning'
+        );
+        return {
+          success: false,
+          message: `Rekening masih memiliki ${linkedCount} catatan transaksi terkait.`,
+        };
+      }
+
+      setAccounts((prev) => prev.filter((a) => a.id !== id));
+      addToast('Rekening Dihapus', `Rekening "${target.name}" berhasil dihapus.`, 'info');
+      return { success: true, message: 'Rekening berhasil dihapus.' };
+    },
+    [accounts, transactions, addToast]
+  );
+
+  const transferBetweenAccounts = useCallback(
+    (data: {
+      fromAccountId: string;
+      toAccountId: string;
+      amount: number;
+      date: string;
+      notes?: string;
+    }): { success: boolean; message: string } => {
+      const { fromAccountId, toAccountId, amount, date, notes } = data;
+      if (!fromAccountId || !toAccountId) {
+        addToast('Transfer Gagal', 'Silakan pilih rekening asal dan rekening tujuan.', 'warning');
+        return { success: false, message: 'Rekening asal dan tujuan wajib dipilih.' };
+      }
+
+      if (fromAccountId === toAccountId) {
+        addToast('Transfer Gagal', 'Rekening asal dan tujuan tidak boleh sama.', 'warning');
+        return { success: false, message: 'Rekening asal dan tujuan tidak boleh sama.' };
+      }
+
+      if (amount <= 0 || isNaN(amount)) {
+        addToast('Transfer Gagal', 'Nominal transfer harus lebih besar dari 0.', 'warning');
+        return { success: false, message: 'Nominal transfer harus lebih besar dari 0.' };
+      }
+
+      const fromAccount = accounts.find((a) => a.id === fromAccountId);
+      const toAccount = accounts.find((a) => a.id === toAccountId);
+      if (!fromAccount || !toAccount) {
+        addToast('Transfer Gagal', 'Rekening asal atau tujuan tidak valid.', 'error');
+        return { success: false, message: 'Rekening tidak ditemukan.' };
+      }
+
+      const fromStats = calculateAccountBalance(fromAccount, transactions);
+      if (fromStats.currentBalance < amount) {
+        addToast(
+          'Saldo Tidak Mencukupi',
+          `Saldo "${fromAccount.name}" (${formatCurrency(fromStats.currentBalance, userProfile.currencySymbol)}) tidak mencukupi untuk transfer sebesar ${formatCurrency(amount, userProfile.currencySymbol)}.`,
+          'warning'
+        );
+        return { success: false, message: 'Saldo rekening asal tidak mencukupi.' };
+      }
+
+      const transferTx: Transaction = {
+        id: `tx-tf-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        title: `Transfer ke ${toAccount.name}`,
+        type: 'transfer',
+        amount,
+        categoryId: 'cat-transfer',
+        accountId: fromAccountId,
+        toAccountId: toAccountId,
+        date: date || new Date().toISOString().split('T')[0],
+        notes: notes ? notes.trim() : `Transfer dari ${fromAccount.name} ke ${toAccount.name}`,
+        createdAt: new Date().toISOString(),
+      };
+
+      setTransactions((prev) => [transferTx, ...prev]);
+      addToast(
+        'Transfer Berhasil',
+        `Berhasil transfer ${formatCurrency(amount, userProfile.currencySymbol)} dari "${fromAccount.name}" ke "${toAccount.name}".`
+      );
+      return { success: true, message: 'Transfer berhasil dilakukan.' };
+    },
+    [accounts, transactions, userProfile.currencySymbol, addToast]
+  );
+
+  const getAccountStats = useCallback(
+    (accountId: string): AccountBalanceDetails | null => {
+      const acc = accounts.find((a) => a.id === accountId);
+      if (!acc) return null;
+      return calculateAccountBalance(acc, transactions);
+    },
+    [accounts, transactions]
+  );
+
   // User Profile
   const updateUserProfile = useCallback(
     (updates: Partial<UserProfile>) => {
@@ -297,9 +461,11 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const resetToDemoData = useCallback(() => {
     setTransactions(INITIAL_TRANSACTIONS);
     setCategories(INITIAL_CATEGORIES);
+    setAccounts(INITIAL_ACCOUNTS);
     setUserProfile(INITIAL_USER_PROFILE);
     saveUserTransactions(userId, INITIAL_TRANSACTIONS);
     saveUserCategories(userId, INITIAL_CATEGORIES);
+    saveUserAccounts(userId, INITIAL_ACCOUNTS);
     saveUserProfile(userId, INITIAL_USER_PROFILE);
     addToast('Data Demo Dimuat', 'Semua data sampel default telah dipulihkan ke akun ini.');
   }, [userId, addToast]);
@@ -308,6 +474,12 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     clearUserData(userId);
     setTransactions([]);
     setCategories(INITIAL_CATEGORIES);
+    const defaultAcc: Account = {
+      ...DEFAULT_USER_ACCOUNT,
+      id: `acc-${userId}-default`,
+    };
+    setAccounts([defaultAcc]);
+    saveUserAccounts(userId, [defaultAcc]);
     const cleanProfile: UserProfile = {
       name: user?.name || 'Pengguna',
       email: user?.email || '',
@@ -341,10 +513,11 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       exportedAt: new Date().toISOString(),
       userProfile,
       categories,
+      accounts,
       transactions,
     };
     return JSON.stringify(exportObject, null, 2);
-  }, [userId, userProfile, categories, transactions]);
+  }, [userId, userProfile, categories, accounts, transactions]);
 
   const importDataFromJson = useCallback(
     (jsonStr: string): boolean => {
@@ -356,6 +529,9 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
         if (parsed.categories && Array.isArray(parsed.categories)) {
           setCategories(parsed.categories);
+        }
+        if (parsed.accounts && Array.isArray(parsed.accounts)) {
+          setAccounts(parsed.accounts);
         }
         if (parsed.userProfile && typeof parsed.userProfile === 'object') {
           setUserProfile(parsed.userProfile);
@@ -417,6 +593,10 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   // Derived Calculations
   const totals = useMemo(() => calculateTotals(transactions), [transactions]);
+  const totalAccountsBalance = useMemo(
+    () => calculateTotalAccountsBalance(accounts, transactions),
+    [accounts, transactions]
+  );
   const monthlySummaries = useMemo(() => calculateMonthlySummaries(transactions), [transactions]);
   const healthInsight = useMemo(
     () => calculateFinancialHealth(transactions, userProfile.monthlyBudget),
@@ -430,6 +610,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const value = {
     transactions,
     categories,
+    accounts,
     userProfile,
     currentTab,
     isMobileSidebarOpen,
@@ -438,6 +619,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     isTransactionModalOpen,
     editingTransaction,
     totals,
+    totalAccountsBalance,
     monthlySummaries,
     healthInsight,
     filteredTransactions,
@@ -452,6 +634,11 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     addCategory,
     updateCategory,
     deleteCategory,
+    addAccount,
+    updateAccount,
+    deleteAccount,
+    transferBetweenAccounts,
+    getAccountStats,
     updateUserProfile,
     setFilterOptions,
     resetFilterOptions,

@@ -1,9 +1,22 @@
-export type TransactionType = 'income' | 'expense';
+export type TransactionType = 'income' | 'expense' | 'transfer';
+
+export type AccountType = 'cash' | 'bank' | 'ewallet' | 'other';
+
+export interface Account {
+  id: string;
+  name: string;
+  type: AccountType;
+  initialBalance: number;
+  icon: string;
+  color?: string;
+  isDefault?: boolean;
+  createdAt: string;
+}
 
 export interface Category {
   id: string;
   name: string;
-  type: TransactionType;
+  type: 'income' | 'expense';
   color: string;
   icon: string;
   isDefault?: boolean;
@@ -18,6 +31,8 @@ export interface Transaction {
   date: string; // ISO date string: YYYY-MM-DD
   notes?: string;
   createdAt: string;
+  accountId?: string;
+  toAccountId?: string;
 }
 
 export interface NotificationPreferences {
@@ -78,13 +93,14 @@ export interface CategorySummary {
 
 export interface TransactionFilterOptions {
   search: string;
-  type: 'all' | 'income' | 'expense';
+  type: 'all' | 'income' | 'expense' | 'transfer';
   categoryId: string;
+  accountId?: string;
   month: string; // "all" or "YYYY-MM"
   sortBy: 'date-desc' | 'date-asc' | 'amount-desc' | 'amount-asc';
 }
 
-export type NavigationTab = 'dashboard' | 'transactions' | 'calendar' | 'categories' | 'analytics' | 'settings';
+export type NavigationTab = 'dashboard' | 'transactions' | 'calendar' | 'accounts' | 'categories' | 'analytics' | 'settings';
 
 export interface ToastNotification {
   id: string;

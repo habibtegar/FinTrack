@@ -4,11 +4,10 @@ import { Card } from '../common/Card';
 import { calculateCategoryBreakdown } from '../../utils/calculations';
 import { formatCurrency, MONTH_NAMES_ID } from '../../utils/formatters';
 import { CategoryIcon } from '../common/CategoryIcon';
-import type { TransactionType } from '../../types/finance';
 
 export const CategoryBreakdownTable: React.FC = () => {
   const { transactions, categories, userProfile } = useFinance();
-  const [selectedType, setSelectedType] = useState<TransactionType>('expense');
+  const [selectedType, setSelectedType] = useState<'income' | 'expense'>('expense');
   const [selectedMonth, setSelectedMonth] = useState<string>('all');
 
   // Unique months from transactions

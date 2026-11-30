@@ -1,4 +1,48 @@
-import type { Category, Transaction, UserProfile } from '../types/finance';
+import type { Category, Transaction, UserProfile, Account } from '../types/finance';
+
+export const INITIAL_ACCOUNTS: Account[] = [
+  {
+    id: 'acc-1',
+    name: 'Dompet Tunai',
+    type: 'cash',
+    initialBalance: 500000,
+    icon: 'Wallet',
+    color: '#10B981',
+    isDefault: true,
+    createdAt: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'acc-2',
+    name: 'Rekening BCA',
+    type: 'bank',
+    initialBalance: 12500000,
+    icon: 'Landmark',
+    color: '#3478F6',
+    isDefault: false,
+    createdAt: '2026-01-01T00:00:00.000Z',
+  },
+  {
+    id: 'acc-3',
+    name: 'GoPay / E-Wallet',
+    type: 'ewallet',
+    initialBalance: 850000,
+    icon: 'Smartphone',
+    color: '#06B6D4',
+    isDefault: false,
+    createdAt: '2026-01-01T00:00:00.000Z',
+  },
+];
+
+export const DEFAULT_USER_ACCOUNT: Account = {
+  id: 'acc-default',
+  name: 'Dompet Tunai',
+  type: 'cash',
+  initialBalance: 0,
+  icon: 'Wallet',
+  color: '#3478F6',
+  isDefault: true,
+  createdAt: '2026-01-01T00:00:00.000Z',
+};
 
 export const INITIAL_CATEGORIES: Category[] = [
   // Pemasukan
@@ -437,4 +481,28 @@ export const AVAILABLE_CATEGORY_COLORS = [
   '#14B8A6', // Teal
   '#64748B', // Slate
   '#0284C7', // Sky Blue
+];
+
+export const AVAILABLE_ACCOUNT_ICONS = [
+  'Wallet',
+  'Landmark',
+  'Smartphone',
+  'CreditCard',
+  'Coins',
+  'PiggyBank',
+  'Briefcase',
+  'ShieldCheck',
+  'DollarSign',
+  'Tag',
+];
+
+export const AVAILABLE_ACCOUNT_COLORS = [
+  '#3478F6', // Blue
+  '#10B981', // Emerald
+  '#06B6D4', // Cyan
+  '#8B5CF6', // Purple
+  '#F97316', // Orange
+  '#EC4899', // Pink
+  '#64748B', // Slate
+  '#EAB308', // Amber
 ];

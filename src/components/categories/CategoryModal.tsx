@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useFinance } from '../../context/FinanceContext';
 import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
-import type { Category, TransactionType } from '../../types/finance';
+import type { Category } from '../../types/finance';
 import {
   AVAILABLE_CATEGORY_COLORS,
   AVAILABLE_CATEGORY_ICONS,
@@ -25,7 +25,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({ categoryToEdit, onClose }) 
   const { addCategory, updateCategory } = useFinance();
 
   const [name, setName] = useState(categoryToEdit ? categoryToEdit.name : '');
-  const [type, setType] = useState<TransactionType>(categoryToEdit ? categoryToEdit.type : 'expense');
+  const [type, setType] = useState<'income' | 'expense'>(categoryToEdit ? categoryToEdit.type : 'expense');
   const [color, setColor] = useState(categoryToEdit ? categoryToEdit.color : AVAILABLE_CATEGORY_COLORS[0]);
   const [icon, setIcon] = useState(categoryToEdit ? categoryToEdit.icon : AVAILABLE_CATEGORY_ICONS[0]);
   const [error, setError] = useState<string | null>(null);
