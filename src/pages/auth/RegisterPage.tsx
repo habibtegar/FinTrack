@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Mail, Lock, Eye, EyeOff, TrendingUp, AlertCircle, ArrowRight, ArrowLeft } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff, TrendingUp, AlertCircle, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
 import { navigateTo } from '../../utils/navigation';
@@ -117,9 +117,13 @@ export const RegisterPage: React.FC = () => {
 
         {/* Error Alert Box */}
         {errorMessage && (
-          <div className="ft-auth-error-alert" role="alert">
-            <AlertCircle size={18} className="ft-auth-error-icon" />
-            <span>{errorMessage}</span>
+          <div className="ft-auth-error-alert" role="alert" aria-live="assertive">
+            <div className="ft-auth-error-icon-wrap">
+              <AlertCircle size={18} className="ft-auth-error-icon" />
+            </div>
+            <div className="ft-auth-error-content">
+              <span className="ft-auth-error-desc">{errorMessage}</span>
+            </div>
           </div>
         )}
 
@@ -242,7 +246,6 @@ export const RegisterPage: React.FC = () => {
             size="lg"
             type="submit"
             isLoading={isLoading}
-            rightIcon={<ArrowRight size={16} />}
             className="ft-auth-submit-btn"
           >
             Daftar Sekarang

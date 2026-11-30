@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { ChevronDown, CheckCircle2 } from 'lucide-react';
 import { DashboardMockup } from './DashboardMockup';
 
 interface HeroSectionProps {
@@ -44,7 +44,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onStartNow}
               >
                 Mulai Sekarang
-                <ArrowRight size={18} />
               </button>
               <button
                 type="button"

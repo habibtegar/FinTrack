@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TrendingUp, ArrowRight, Menu, X, LayoutDashboard } from 'lucide-react';
+import { TrendingUp, Menu, X, LayoutDashboard } from 'lucide-react';
 import { scrollToSection } from '../../../utils/navigation';
 
 interface LandingNavbarProps {
@@ -116,7 +116,6 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                   onClick={onRegister}
                 >
                   Daftar
-                  <ArrowRight size={15} />
                 </button>
               </>
             )}
@@ -224,7 +223,6 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                     }}
                   >
                     Daftar Sekarang
-                    <ArrowRight size={16} />
                   </button>
                 </>
               )}

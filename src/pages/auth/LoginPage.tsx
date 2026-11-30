@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
-import { Mail, Lock, Eye, EyeOff, TrendingUp, AlertCircle, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, TrendingUp, AlertCircle, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
 import { navigateTo } from '../../utils/navigation';
+
+interface AuthErrorState {
+  title: string;
+  description: string;
+}
 
 export const LoginPage: React.FC = () => {
   const { login, setAuthView, isLoading } = useAuth();
@@ -11,7 +16,7 @@ export const LoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<AuthErrorState | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
 
@@ -19,22 +24,24 @@ export const LoginPage: React.FC = () => {
     let isValid = true;
     setEmailError(null);
     setPasswordError(null);
-    setErrorMessage(null);
+    setAuthError(null);
 
+    const trimmedEmail = email.trim();
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email.trim()) {
+
+    if (!trimmedEmail) {
       setEmailError('Email wajib diisi.');
       isValid = false;
-    } else if (!emailPattern.test(email.trim())) {
-      setEmailError('Format email tidak valid.');
+    } else if (!emailPattern.test(trimmedEmail)) {
+      setEmailError('Format email tidak valid (contoh: nama@email.com).');
       isValid = false;
     }
 
     if (!password) {
-      setPasswordError('Kata sandi wajib diisi.');
+      setPasswordError('Password wajib diisi.');
       isValid = false;
     } else if (password.length < 6) {
-      setPasswordError('Kata sandi minimal 6 karakter.');
+      setPasswordError('Password minimal 6 karakter.');
       isValid = false;
     }
 
@@ -43,16 +50,28 @@ export const LoginPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (isLoading) return; // Prevent duplicate requests while loading
+
+    if (!validate()) return; // Stop if input is not valid
+
+    setAuthError(null);
 
     const res = await login({
-      email,
+      email: email.trim(),
       password,
       rememberMe,
     });
 
-    if (!res.success && res.error) {
-      setErrorMessage(res.error);
+    if (!res.success) {
+      // Clear password so user can try again, retain email
+      setPassword('');
+      setPasswordError(null);
+
+      // Display clean, user-friendly error without leaking sensitive backend details
+      setAuthError({
+        title: 'Email atau password tidak valid.',
+        description: 'Periksa kembali email dan kata sandi Anda, lalu coba masuk kembali.',
+      });
     }
   };
 
@@ -92,10 +111,15 @@ export const LoginPage: React.FC = () => {
         </div>
 
         {/* Error Alert Box */}
-        {errorMessage && (
-          <div className="ft-auth-error-alert" role="alert">
-            <AlertCircle size={18} className="ft-auth-error-icon" />
-            <span>{errorMessage}</span>
+        {authError && (
+          <div className="ft-auth-error-alert" role="alert" aria-live="assertive">
+            <div className="ft-auth-error-icon-wrap">
+              <AlertCircle size={18} className="ft-auth-error-icon" />
+            </div>
+            <div className="ft-auth-error-content">
+              <strong className="ft-auth-error-title">{authError.title}</strong>
+              <p className="ft-auth-error-desc">{authError.description}</p>
+            </div>
           </div>
         )}
 
@@ -113,9 +137,11 @@ export const LoginPage: React.FC = () => {
                 className={`ft-input ft-input-icon-pad ${emailError ? 'ft-input-error' : ''}`}
                 placeholder="nama@email.com"
                 value={email}
+                disabled={isLoading}
                 onChange={(e) => {
                   setEmail(e.target.value);
                   if (emailError) setEmailError(null);
+                  if (authError) setAuthError(null);
                 }}
                 autoComplete="email"
               />
@@ -138,9 +164,11 @@ export const LoginPage: React.FC = () => {
                 }`}
                 placeholder="Masukkan kata sandi"
                 value={password}
+                disabled={isLoading}
                 onChange={(e) => {
                   setPassword(e.target.value);
                   if (passwordError) setPasswordError(null);
+                  if (authError) setAuthError(null);
                 }}
                 autoComplete="current-password"
               />
@@ -148,6 +176,7 @@ export const LoginPage: React.FC = () => {
                 type="button"
                 className="ft-password-toggle-btn"
                 onClick={() => setShowPassword(!showPassword)}
+                disabled={isLoading}
                 aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -163,6 +192,7 @@ export const LoginPage: React.FC = () => {
                 type="checkbox"
                 className="ft-checkbox"
                 checked={rememberMe}
+                disabled={isLoading}
                 onChange={(e) => setRememberMe(e.target.checked)}
               />
               <span>Ingat Saya</span>
@@ -175,10 +205,10 @@ export const LoginPage: React.FC = () => {
             size="lg"
             type="submit"
             isLoading={isLoading}
-            rightIcon={<ArrowRight size={16} />}
+            disabled={isLoading}
             className="ft-auth-submit-btn"
           >
-            Masuk
+            {isLoading ? 'Memproses...' : 'Masuk'}
           </Button>
         </form>
 
@@ -189,6 +219,7 @@ export const LoginPage: React.FC = () => {
             <button
               type="button"
               className="ft-auth-link"
+              disabled={isLoading}
               onClick={() => setAuthView('register')}
             >
               Daftar sekarang

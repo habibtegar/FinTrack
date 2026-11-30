@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, LogIn } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 
 interface CtaSectionProps {
   onRegister: () => void;
@@ -28,7 +28,6 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
               onClick={onRegister}
             >
               Daftar Sekarang
-              <ArrowRight size={18} />
             </button>
             <button
               type="button"
