@@ -121,6 +121,20 @@
   overflow-y: auto;
 }
 
+.ft-sidebar-nav-desktop {
+  display: block;
+}
+
+.ft-sidebar-nav-mobile {
+  display: none;
+}
+
+.ft-mobile-nav-link {
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  gap: 14px;
+}
+
 .ft-nav-group-label {
   font-size: 0.7rem;
   font-weight: 700;
@@ -295,11 +309,21 @@
 
 /* Mobile backdrop */
 .ft-sidebar-backdrop {
+  display: none;
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.4);
-  backdrop-filter: blur(2px);
-  z-index: 45;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.ft-sidebar-backdrop.ft-sidebar-backdrop-open {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* =========================================
@@ -956,36 +980,106 @@
   }
 }
 
-/* Mobile Screens: Bottom Navigation replaces Sidebar & Hamburger */
+/* Mobile Screens: Hamburger Menu & Left Sidebar Drawer replace Bottom Navigation */
 @media (max-width: 768px) {
-  /* Hide sidebar completely on mobile */
+  /* Sidebar Drawer on mobile */
   .ft-sidebar {
-    display: none !important;
+    display: flex !important;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    max-width: 82vw;
+    z-index: 100;
+    box-shadow: none;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
   }
 
+  .ft-sidebar.ft-sidebar-open {
+    transform: translateX(0);
+    box-shadow: 6px 0 28px rgba(15, 23, 42, 0.2);
+  }
+
+  /* Backdrop on mobile */
   .ft-sidebar-backdrop {
-    display: none !important;
+    display: block;
   }
 
-  /* Hamburger is no longer needed on mobile */
+  /* Close button on mobile */
+  .ft-sidebar-close-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--ft-radius-md);
+    background: var(--ft-bg-subtle);
+    border: 1px solid var(--ft-border-subtle);
+    cursor: pointer;
+    color: var(--ft-text-muted);
+  }
+
+  .ft-sidebar-close-btn:hover {
+    background-color: var(--ft-border);
+    color: var(--ft-text-title);
+  }
+
+  /* Hamburger button on mobile header */
   .ft-hamburger-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--ft-border);
+    background: var(--ft-bg-surface);
+    border-radius: var(--ft-radius-md);
+    cursor: pointer;
+    color: var(--ft-text-title);
+    padding: 0;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .ft-hamburger-btn:hover {
+    background-color: var(--ft-bg-subtle);
+    border-color: var(--ft-border-subtle);
+  }
+
+  .ft-hamburger-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Switch between desktop and mobile sidebar navs */
+  .ft-sidebar-nav-desktop {
     display: none !important;
   }
 
-  /* Main wrapper takes full width without sidebar margin */
+  .ft-sidebar-nav-mobile {
+    display: block !important;
+  }
+
+  /* Main wrapper takes full width without desktop sidebar margin */
   .ft-main-wrapper {
     margin-left: 0 !important;
   }
 
-  /* Show fixed bottom navigation */
+  /* Completely hide bottom navigation */
   .ft-bottom-nav {
-    display: block;
+    display: none !important;
   }
 
   /* Clean, compact mobile navbar */
   .ft-navbar {
     height: 56px;
     padding: 0 16px;
+  }
+
+  .ft-navbar-left {
+    gap: 12px;
   }
 
   .ft-navbar-right {
@@ -1019,9 +1113,9 @@
     display: none;
   }
 
-  /* Content bottom padding ensures no content is obscured by bottom nav */
+  /* Standard comfortable padding on mobile now that bottom nav is removed */
   .ft-main-content {
-    padding: 16px 14px calc(76px + env(safe-area-inset-bottom, 0px));
+    padding: 18px 16px 36px;
   }
 
   /* Header action layout on mobile */
@@ -1052,8 +1146,13 @@
 }
 
 @media (max-width: 480px) {
+  .ft-sidebar {
+    width: 270px;
+    max-width: 85vw;
+  }
+
   .ft-main-content {
-    padding: 14px 12px calc(78px + env(safe-area-inset-bottom, 0px));
+    padding: 14px 12px 28px;
   }
 
   .ft-tx-header-actions button,

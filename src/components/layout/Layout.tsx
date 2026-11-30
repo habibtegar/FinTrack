@@ -2,7 +2,6 @@ import React from 'react';
 import { useFinance } from '../../context/FinanceContext';
 import { Sidebar } from './Sidebar';
 import { Navbar } from './Navbar';
-import { BottomNav } from './BottomNav';
 import { DashboardPage } from '../../pages/DashboardPage';
 import { TransactionsPage } from '../../pages/TransactionsPage';
 import { CategoriesPage } from '../../pages/CategoriesPage';
@@ -41,9 +40,6 @@ export const Layout: React.FC = () => {
         <Navbar />
         <main className="ft-main-content">{renderCurrentPage()}</main>
       </div>
-
-      {/* Mobile Bottom Navigation */}
-      <BottomNav />
 
       {/* Global Modals & Notifications */}
       <TransactionModal />

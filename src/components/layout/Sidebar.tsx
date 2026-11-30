@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   LayoutDashboard,
   ArrowLeftRight,
   Tags,
   PieChart,
   Settings,
+  User,
   X,
   TrendingUp,
   LogOut,
@@ -19,6 +20,7 @@ interface NavItem {
   label: string;
   icon: React.ReactNode;
   badge?: string | number;
+  isActive?: (tab: NavigationTab) => boolean;
 }
 
 export const Sidebar: React.FC = () => {
@@ -33,7 +35,20 @@ export const Sidebar: React.FC = () => {
   const { user, logout } = useAuth();
   const [isLogoutConfirmOpen, setIsLogoutConfirmOpen] = useState(false);
 
-  const navItems: NavItem[] = [
+  // Prevent background scrolling when mobile sidebar drawer is open
+  useEffect(() => {
+    if (isMobileSidebarOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileSidebarOpen]);
+
+  // Desktop navigation items (preserved original desktop items)
+  const desktopNavItems: NavItem[] = [
     {
       id: 'dashboard',
       label: 'Dashboard',
@@ -62,6 +77,35 @@ export const Sidebar: React.FC = () => {
     },
   ];
 
+  // Mobile drawer navigation items (Dashboard, Transaksi, Analisis, Profil)
+  const mobileNavItems: NavItem[] = [
+    {
+      id: 'dashboard',
+      label: 'Dashboard',
+      icon: <LayoutDashboard size={20} />,
+      isActive: (tab) => tab === 'dashboard',
+    },
+    {
+      id: 'transactions',
+      label: 'Transaksi',
+      icon: <ArrowLeftRight size={20} />,
+      badge: transactions.length,
+      isActive: (tab) => tab === 'transactions' || tab === 'categories',
+    },
+    {
+      id: 'analytics',
+      label: 'Analisis',
+      icon: <PieChart size={20} />,
+      isActive: (tab) => tab === 'analytics',
+    },
+    {
+      id: 'settings',
+      label: 'Profil',
+      icon: <User size={20} />,
+      isActive: (tab) => tab === 'settings',
+    },
+  ];
+
   const handleNavClick = (tab: NavigationTab) => {
     setCurrentTab(tab);
     setIsMobileSidebarOpen(false);
@@ -78,14 +122,12 @@ export const Sidebar: React.FC = () => {
 
   return (
     <>
-      {/* Mobile backdrop */}
-      {isMobileSidebarOpen && (
-        <div
-          className="ft-sidebar-backdrop"
-          onClick={() => setIsMobileSidebarOpen(false)}
-          aria-hidden="true"
-        />
-      )}
+      {/* Mobile backdrop overlay with smooth fade */}
+      <div
+        className={`ft-sidebar-backdrop ${isMobileSidebarOpen ? 'ft-sidebar-backdrop-open' : ''}`}
+        onClick={() => setIsMobileSidebarOpen(false)}
+        aria-hidden={!isMobileSidebarOpen}
+      />
 
       <aside className={`ft-sidebar ${isMobileSidebarOpen ? 'ft-sidebar-open' : ''}`}>
         {/* Brand Header */}
@@ -109,17 +151,44 @@ export const Sidebar: React.FC = () => {
           </button>
         </div>
 
-        {/* Compact Navigation Links */}
-        <nav className="ft-sidebar-nav">
+        {/* Desktop Navigation Links */}
+        <nav className="ft-sidebar-nav ft-sidebar-nav-desktop" aria-label="Navigasi Utama Desktop">
           <p className="ft-nav-group-label">MENU UTAMA</p>
           <ul className="ft-nav-list">
-            {navItems.map((item) => {
+            {desktopNavItems.map((item) => {
               const isActive = currentTab === item.id;
               return (
                 <li key={item.id} className="ft-nav-item">
                   <button
                     type="button"
                     className={`ft-nav-link ${isActive ? 'ft-nav-link-active' : ''}`}
+                    onClick={() => handleNavClick(item.id)}
+                  >
+                    <span className="ft-nav-icon">{item.icon}</span>
+                    <span className="ft-nav-text">{item.label}</span>
+                    {item.badge !== undefined && (
+                      <span className={`ft-nav-badge ${isActive ? 'ft-nav-badge-active' : ''}`}>
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        {/* Mobile Navigation Links */}
+        <nav className="ft-sidebar-nav ft-sidebar-nav-mobile" aria-label="Navigasi Utama Mobile">
+          <p className="ft-nav-group-label">MENU UTAMA</p>
+          <ul className="ft-nav-list">
+            {mobileNavItems.map((item) => {
+              const isActive = item.isActive ? item.isActive(currentTab) : currentTab === item.id;
+              return (
+                <li key={item.id} className="ft-nav-item">
+                  <button
+                    type="button"
+                    className={`ft-nav-link ft-mobile-nav-link ${isActive ? 'ft-nav-link-active' : ''}`}
                     onClick={() => handleNavClick(item.id)}
                   >
                     <span className="ft-nav-icon">{item.icon}</span>

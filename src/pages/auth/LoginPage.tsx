@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Mail, Lock, Eye, EyeOff, TrendingUp, AlertCircle, ArrowRight } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, TrendingUp, AlertCircle, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
+import { navigateTo } from '../../utils/navigation';
 
 export const LoginPage: React.FC = () => {
   const { login, setAuthView, isLoading } = useAuth();
@@ -55,8 +56,26 @@ export const LoginPage: React.FC = () => {
     }
   };
 
+  const handleBackToHome = () => {
+    setAuthView('landing');
+    navigateTo('/');
+  };
+
   return (
     <div className="ft-auth-container">
+      {/* Top Left Navigation Back to Home */}
+      <div className="ft-auth-back-wrapper">
+        <button
+          type="button"
+          className="ft-auth-back-btn"
+          onClick={handleBackToHome}
+          aria-label="Kembali ke Beranda FinTrack"
+        >
+          <ArrowLeft size={17} className="ft-auth-back-icon" />
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+
       <div className="ft-auth-card">
         {/* Brand Header */}
         <div className="ft-auth-header">
