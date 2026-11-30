@@ -7,15 +7,15 @@ import { Button } from '../common/Button';
 import { formatCurrency } from '../../utils/formatters';
 
 export const SavingsGoalWidget: React.FC = () => {
-  const { userProfile, totals, updateUserProfile } = useFinance();
+  const { userProfile, totalAccountsBalance, updateUserProfile } = useFinance();
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const hasGoal = Boolean(userProfile.savingsGoalAmount && userProfile.savingsGoalAmount > 0);
   const goalName = userProfile.savingsGoalName || 'Target Tabungan';
   const targetAmount = userProfile.savingsGoalAmount || 0;
 
-  // Real connected data: accumulated net balance
-  const currentSaved = Math.max(0, totals.balance);
+  // Real connected data: accumulated net balance across all accounts
+  const currentSaved = Math.max(0, totalAccountsBalance);
   const progressPercent = targetAmount > 0 ? Math.min(100, Math.round((currentSaved / targetAmount) * 100)) : 0;
   const remaining = Math.max(0, targetAmount - currentSaved);
 
@@ -39,7 +39,8 @@ export const SavingsGoalWidget: React.FC = () => {
 
   const handleSaveGoal = (e: React.FormEvent) => {
     e.preventDefault();
-    const parsedAmount = Math.max(100000, parseFloat(tempAmount) || 0);
+    const clean = tempAmount.replace(/[^0-9.-]+/g, '');
+    const parsedAmount = Math.max(1000, parseFloat(clean) || 0);
     updateUserProfile({
       savingsGoalName: tempName.trim() || 'Target Tabungan',
       savingsGoalAmount: parsedAmount,
@@ -174,11 +175,12 @@ export const SavingsGoalWidget: React.FC = () => {
               <input
                 id="goal-amount-input"
                 type="number"
-                min="100000"
-                step="500000"
+                min="1000"
+                step="any"
                 className="ft-input ft-input-with-prefix"
                 value={tempAmount}
                 onChange={(e) => setTempAmount(e.target.value)}
+                placeholder="Contoh: 10000000"
                 required
               />
             </div>

@@ -592,7 +592,7 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [transactions, categories, addToast]);
 
   // Derived Calculations
-  const totals = useMemo(() => calculateTotals(transactions), [transactions]);
+  const totals = useMemo(() => calculateTotals(transactions, accounts), [transactions, accounts]);
   const totalAccountsBalance = useMemo(
     () => calculateTotalAccountsBalance(accounts, transactions),
     [accounts, transactions]

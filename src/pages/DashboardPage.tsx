@@ -19,7 +19,8 @@ import { formatCurrency, getCurrentMonthString } from '../utils/formatters';
 
 export const DashboardPage: React.FC = () => {
   const {
-    totals,
+    totalAccountsBalance,
+    accounts,
     userProfile,
     openAddTransactionModal,
     transactions,
@@ -65,13 +66,17 @@ export const DashboardPage: React.FC = () => {
       <div className="ft-stats-grid">
         <StatCard
           title="Total Saldo Saat Ini"
-          amount={formatCurrency(totals.balance, userProfile.currencySymbol)}
-          subtitle={transactions.length === 0 ? 'Belum ada transaksi tercatat' : 'Akumulasi seluruh arus kas'}
+          amount={formatCurrency(totalAccountsBalance, userProfile.currencySymbol)}
+          subtitle={
+            transactions.length === 0 && accounts.length === 0
+              ? 'Belum ada transaksi tercatat'
+              : 'Akumulasi saldo seluruh rekening'
+          }
           icon={<Wallet size={20} />}
           iconColor="#3478F6"
           iconBg="rgba(52, 120, 246, 0.12)"
-          badgeText={totals.balance > 0 ? 'Surplus' : totals.balance < 0 ? 'Defisit' : 'Rp0'}
-          badgeType={totals.balance > 0 ? 'positive' : totals.balance < 0 ? 'negative' : 'neutral'}
+          badgeText={totalAccountsBalance > 0 ? 'Surplus' : totalAccountsBalance < 0 ? 'Defisit' : 'Rp0'}
+          badgeType={totalAccountsBalance > 0 ? 'positive' : totalAccountsBalance < 0 ? 'negative' : 'neutral'}
         />
 
         <StatCard

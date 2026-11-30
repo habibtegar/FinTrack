@@ -213,7 +213,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
               id="transfer-amount"
               type="number"
               min="1"
-              step="1000"
+              step="any"
               className={`ft-input ft-input-with-prefix ${
                 isInsufficient ? 'ft-input-error' : ''
               }`}

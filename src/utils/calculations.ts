@@ -18,7 +18,11 @@ import { MONTH_NAMES_SHORT_ID, MONTH_NAMES_ID, formatCurrency } from './formatte
 /**
  * Calculate total income, total expense, and net balance from transactions
  */
-export function calculateTotals(transactions: Transaction[]) {
+/**
+ * Calculate totals (Income, Expense, Balance)
+ * When accounts are provided, the total balance includes the initial balances of all accounts.
+ */
+export function calculateTotals(transactions: Transaction[], accounts?: Account[]) {
   let income = 0;
   let expense = 0;
 
@@ -30,7 +34,12 @@ export function calculateTotals(transactions: Transaction[]) {
     }
   }
 
-  const balance = income - expense;
+  const initialBalanceSum =
+    accounts && accounts.length > 0
+      ? accounts.reduce((sum, acc) => sum + (acc.initialBalance || 0), 0)
+      : 0;
+
+  const balance = initialBalanceSum + income - expense;
   return { income, expense, balance };
 }
 
