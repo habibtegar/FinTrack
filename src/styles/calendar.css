@@ -1,0 +1,706 @@
+/* FinTrack - Kalender Transaksi Styling */
+
+.ft-calendar-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ft-calendar-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 1. Monthly Summary Cards */
+.ft-calendar-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* 2. Main Layout (Calendar on Left, Details on Right) */
+.ft-calendar-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* 3. Calendar Card */
+.ft-calendar-card {
+  background-color: var(--ft-bg-surface);
+  border: 1px solid var(--ft-border);
+  border-radius: var(--ft-radius-lg, 16px);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.ft-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ft-cal-month-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ft-cal-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--ft-radius-md);
+  background-color: rgba(52, 120, 246, 0.1);
+  color: var(--ft-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ft-cal-month-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ft-text-title);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.ft-cal-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ft-cal-btn-today {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--ft-radius-md);
+  background-color: var(--ft-bg-surface);
+  border: 1px solid var(--ft-border);
+  color: var(--ft-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ft-cal-btn-today:hover {
+  background-color: var(--ft-primary-light);
+  border-color: #BFDBFE;
+}
+
+.ft-cal-btn-today:active {
+  transform: scale(0.98);
+}
+
+.ft-cal-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background-color: var(--ft-bg-surface);
+  border: 1px solid var(--ft-border);
+  border-radius: var(--ft-radius-md);
+  padding: 2px;
+}
+
+.ft-cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--ft-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ft-cal-nav-btn:hover {
+  background-color: var(--ft-bg-subtle);
+  color: var(--ft-text-title);
+}
+
+.ft-cal-nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* Legend Bar */
+.ft-cal-legend-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 14px;
+  background-color: #F8FAFC;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: var(--ft-radius-md);
+  margin-bottom: 16px;
+  font-size: 0.78rem;
+  color: var(--ft-text-muted);
+  flex-wrap: wrap;
+}
+
+.ft-cal-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.ft-cal-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ft-cal-legend-today-badge {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 2px solid var(--ft-primary);
+  background: #EFF6FF;
+  display: inline-block;
+}
+
+/* Weekdays Row (Senin - Minggu) */
+.ft-cal-weekdays-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.ft-cal-weekday-col {
+  padding: 8px 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ft-text-light);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ft-cal-weekday-short {
+  display: none;
+}
+
+.ft-cal-weekday-full {
+  display: inline;
+}
+
+/* Calendar Days Grid (7 columns) */
+.ft-cal-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.ft-cal-day-cell {
+  min-height: 72px;
+  padding: 8px 6px;
+  border-radius: var(--ft-radius-md);
+  border: 1px solid var(--ft-border-subtle);
+  background-color: var(--ft-bg-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ft-cal-day-cell:hover:not(.ft-cal-day-selected) {
+  background-color: var(--ft-primary-light, #EFF6FF);
+  border-color: #BFDBFE;
+  transform: translateY(-1px);
+}
+
+.ft-cal-day-outside {
+  opacity: 0.36;
+  background-color: #FAFAFA;
+}
+
+.ft-cal-day-outside:hover {
+  opacity: 0.6;
+}
+
+.ft-cal-day-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+}
+
+.ft-cal-day-number {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ft-text-title);
+  line-height: 1.2;
+}
+
+.ft-cal-today-tag {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--ft-primary);
+  background-color: #DBEAFE;
+  padding: 1px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Today Marker */
+.ft-cal-day-today:not(.ft-cal-day-selected) {
+  border: 2px solid var(--ft-primary) !important;
+  background-color: #F8FAFC;
+}
+
+.ft-cal-day-today:not(.ft-cal-day-selected) .ft-cal-day-number {
+  color: var(--ft-primary);
+  font-weight: 800;
+}
+
+/* Selected Date Highlight */
+.ft-cal-day-selected {
+  background-color: var(--ft-primary) !important;
+  border-color: var(--ft-primary) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(52, 120, 246, 0.32);
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+.ft-cal-day-selected .ft-cal-day-number {
+  color: #FFFFFF !important;
+  font-weight: 800;
+}
+
+.ft-cal-day-selected .ft-cal-today-tag {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+
+/* Transaction Indicator Dots */
+.ft-cal-dots-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.ft-cal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.ft-cal-dot-income {
+  background-color: #16A34A;
+}
+
+.ft-cal-dot-expense {
+  background-color: #DC2626;
+}
+
+.ft-cal-day-selected .ft-cal-dot-income {
+  background-color: #86EFAC;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.ft-cal-day-selected .ft-cal-dot-expense {
+  background-color: #FCA5A5;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+/* 4. Selected Date Detail Panel */
+.ft-calendar-detail-card {
+  background-color: var(--ft-bg-surface);
+  border: 1px solid var(--ft-border);
+  border-radius: var(--ft-radius-lg, 16px);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.ft-cal-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ft-border);
+  margin-bottom: 16px;
+}
+
+.ft-cal-detail-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ft-text-light);
+  letter-spacing: 0.06em;
+  display: block;
+}
+
+.ft-cal-detail-date {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ft-text-title);
+  letter-spacing: -0.01em;
+  margin: 2px 0 0;
+}
+
+.ft-cal-detail-day-totals {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ft-cal-badge-income {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #16A34A;
+  background-color: rgba(22, 163, 74, 0.1);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.ft-cal-badge-expense {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #DC2626;
+  background-color: rgba(220, 38, 38, 0.1);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Transaction List in Detail Panel */
+.ft-cal-detail-body {
+  min-height: 240px;
+}
+
+.ft-cal-tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.ft-cal-tx-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--ft-border-subtle);
+  border-radius: var(--ft-radius-md);
+  background-color: var(--ft-bg-surface);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ft-cal-tx-item:hover {
+  border-color: #BFDBFE;
+  background-color: #F8FAFC;
+  transform: translateY(-1px);
+}
+
+.ft-cal-tx-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ft-cal-tx-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ft-cal-tx-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ft-text-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.ft-cal-tx-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 0.74rem;
+  color: var(--ft-text-muted);
+}
+
+.ft-cal-tx-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ft-cal-tx-type-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.ft-cal-pill-income {
+  background-color: #DCFCE7;
+  color: #15803D;
+}
+
+.ft-cal-pill-expense {
+  background-color: #FEE2E2;
+  color: #B91C1C;
+}
+
+.ft-cal-tx-notes {
+  font-size: 0.72rem;
+  color: var(--ft-text-light);
+  margin: 3px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ft-cal-tx-amount-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ft-cal-tx-amount {
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ft-cal-amount-income {
+  color: #16A34A;
+}
+
+.ft-cal-amount-expense {
+  color: #DC2626;
+}
+
+.ft-cal-tx-edit-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--ft-border);
+  background-color: var(--ft-bg-surface);
+  color: var(--ft-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ft-cal-tx-edit-btn:hover {
+  background-color: var(--ft-bg-subtle);
+  color: var(--ft-primary);
+  border-color: #BFDBFE;
+}
+
+/* Empty State */
+.ft-cal-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 38px 16px;
+}
+
+.ft-cal-empty-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #F1F5F9;
+  color: var(--ft-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.ft-cal-empty-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ft-text-title);
+  margin: 0 0 6px;
+}
+
+.ft-cal-empty-desc {
+  font-size: 0.82rem;
+  color: var(--ft-text-muted);
+  max-width: 280px;
+  margin: 0 0 16px;
+  line-height: 1.45;
+}
+
+.ft-cal-empty-btn {
+  padding: 6px 14px;
+  font-size: 0.82rem;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================= */
+@media (max-width: 1024px) {
+  .ft-calendar-main-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ft-calendar-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ft-cal-weekday-full {
+    display: none;
+  }
+
+  .ft-cal-weekday-short {
+    display: inline;
+    font-size: 0.74rem;
+  }
+
+  .ft-cal-day-cell {
+    min-height: 54px;
+    padding: 6px 2px;
+  }
+
+  .ft-cal-day-number {
+    font-size: 0.86rem;
+  }
+
+  .ft-cal-today-tag {
+    display: none;
+  }
+
+  .ft-cal-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .ft-cal-legend-bar {
+    gap: 12px;
+    font-size: 0.74rem;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ft-calendar-page {
+    gap: 16px;
+  }
+
+  .ft-cal-header {
+    margin-bottom: 12px;
+  }
+
+  .ft-cal-month-title {
+    font-size: 1.1rem;
+  }
+
+  .ft-cal-icon-wrap {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ft-cal-btn-today {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
+  .ft-cal-btn-group .ft-cal-nav-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ft-cal-days-grid {
+    gap: 4px;
+  }
+
+  .ft-cal-weekdays-row {
+    gap: 4px;
+  }
+
+  .ft-cal-day-cell {
+    min-height: 48px;
+    padding: 4px 1px;
+    border-radius: 6px;
+  }
+
+  .ft-cal-day-number {
+    font-size: 0.82rem;
+  }
+
+  .ft-cal-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .ft-cal-detail-date {
+    font-size: 1rem;
+  }
+
+  .ft-cal-badge-income,
+  .ft-cal-badge-expense {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+  }
+
+  .ft-cal-tx-item {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .ft-cal-tx-icon-wrap {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ft-cal-tx-title {
+    font-size: 0.82rem;
+  }
+
+  .ft-cal-tx-amount {
+    font-size: 0.84rem;
+  }
+}

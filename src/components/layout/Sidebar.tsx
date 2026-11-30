@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   LayoutDashboard,
   ArrowLeftRight,
+  CalendarDays,
   Tags,
   PieChart,
   Settings,
@@ -61,6 +62,11 @@ export const Sidebar: React.FC = () => {
       badge: transactions.length,
     },
     {
+      id: 'calendar',
+      label: 'Kalender Transaksi',
+      icon: <CalendarDays size={19} />,
+    },
+    {
       id: 'categories',
       label: 'Kategori',
       icon: <Tags size={19} />,
@@ -77,7 +83,7 @@ export const Sidebar: React.FC = () => {
     },
   ];
 
-  // Mobile drawer navigation items (Dashboard, Transaksi, Analisis, Profil)
+  // Mobile drawer navigation items
   const mobileNavItems: NavItem[] = [
     {
       id: 'dashboard',
@@ -91,6 +97,12 @@ export const Sidebar: React.FC = () => {
       icon: <ArrowLeftRight size={20} />,
       badge: transactions.length,
       isActive: (tab) => tab === 'transactions' || tab === 'categories',
+    },
+    {
+      id: 'calendar',
+      label: 'Kalender Transaksi',
+      icon: <CalendarDays size={20} />,
+      isActive: (tab) => tab === 'calendar',
     },
     {
       id: 'analytics',

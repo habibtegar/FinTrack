@@ -4,6 +4,7 @@ import { Sidebar } from './Sidebar';
 import { Navbar } from './Navbar';
 import { DashboardPage } from '../../pages/DashboardPage';
 import { TransactionsPage } from '../../pages/TransactionsPage';
+import { CalendarPage } from '../../pages/CalendarPage';
 import { CategoriesPage } from '../../pages/CategoriesPage';
 import { AnalyticsPage } from '../../pages/AnalyticsPage';
 import { SettingsPage } from '../../pages/SettingsPage';
@@ -19,6 +20,8 @@ export const Layout: React.FC = () => {
         return <DashboardPage />;
       case 'transactions':
         return <TransactionsPage />;
+      case 'calendar':
+        return <CalendarPage />;
       case 'categories':
         return <CategoriesPage />;
       case 'analytics':

@@ -84,7 +84,7 @@ export interface TransactionFilterOptions {
   sortBy: 'date-desc' | 'date-asc' | 'amount-desc' | 'amount-asc';
 }
 
-export type NavigationTab = 'dashboard' | 'transactions' | 'categories' | 'analytics' | 'settings';
+export type NavigationTab = 'dashboard' | 'transactions' | 'calendar' | 'categories' | 'analytics' | 'settings';
 
 export interface ToastNotification {
   id: string;
