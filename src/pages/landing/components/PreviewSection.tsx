@@ -161,7 +161,7 @@ export const PreviewSection: React.FC = () => {
                     </span>
                   </div>
                   {/* Visual Chart representation */}
-                  <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', height: '110px', paddingTop: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', height: '110px', paddingTop: '10px', gap: '4px', width: '100%' }}>
                     {[
                       { m: 'Jan', inc: 60, exp: 30 },
                       { m: 'Feb', inc: 70, exp: 40 },
@@ -170,11 +170,12 @@ export const PreviewSection: React.FC = () => {
                       { m: 'Mei', inc: 90, exp: 32 },
                       { m: 'Jun', inc: 100, exp: 25 },
                     ].map((item) => (
-                      <div key={item.m} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', width: '13%' }}>
-                        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: '80px' }}>
+                      <div key={item.m} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', flex: 1, minWidth: 0 }}>
+                        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '2px', height: '80px', width: '100%', justifyContent: 'center' }}>
                           <div
                             style={{
-                              width: '9px',
+                              width: '40%',
+                              maxWidth: '9px',
                               height: `${item.inc}%`,
                               backgroundColor: '#10B981',
                               borderRadius: '3px 3px 0 0',
@@ -183,7 +184,8 @@ export const PreviewSection: React.FC = () => {
                           />
                           <div
                             style={{
-                              width: '9px',
+                              width: '40%',
+                              maxWidth: '9px',
                               height: `${item.exp}%`,
                               backgroundColor: '#3478F6',
                               borderRadius: '3px 3px 0 0',

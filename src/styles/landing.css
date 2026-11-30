@@ -1,8 +1,13 @@
 /* ==========================================================================
    FinTrack - Professional SaaS Landing Page Styles
+   Clean, Minimalist, Responsive & SaaS-grade Design
    ========================================================================== */
 
-/* Page Container */
+/* Page Container & Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
 .ft-landing {
   min-height: 100vh;
   background-color: #FFFFFF;
@@ -10,6 +15,7 @@
   font-family: var(--ft-font-sans);
   overflow-x: hidden;
   position: relative;
+  width: 100%;
 }
 
 .ft-landing-container {
@@ -17,6 +23,19 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .ft-landing-container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 340px) {
+  .ft-landing-container {
+    padding: 0 12px;
+  }
 }
 
 /* ==========================================================================
@@ -28,11 +47,12 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--ft-border-subtle);
   transition: all 0.25s ease;
+  width: 100%;
 }
 
 .ft-landing-navbar.scrolled {
@@ -45,6 +65,13 @@
   align-items: center;
   justify-content: space-between;
   height: 74px;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .ft-nav-inner {
+    height: 66px;
+  }
 }
 
 /* Brand Logo */
@@ -58,6 +85,7 @@
   border: none;
   padding: 0;
   flex-shrink: 0;
+  user-select: none;
 }
 
 .ft-nav-brand-icon {
@@ -101,6 +129,23 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .ft-nav-brand {
+    gap: 10px;
+  }
+  .ft-nav-brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+  .ft-nav-brand-title {
+    font-size: 1.12rem;
+  }
+  .ft-nav-brand-badge {
+    font-size: 0.62rem;
+  }
 }
 
 /* Nav Menu Links (Desktop) */
@@ -174,7 +219,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--ft-radius-md);
-  padding: 9px 18px;
+  padding: 8px 16px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -193,7 +238,7 @@
   background: var(--ft-primary);
   border: 1px solid var(--ft-primary);
   border-radius: var(--ft-radius-md);
-  padding: 9px 20px;
+  padding: 8px 18px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -216,7 +261,7 @@
   display: none;
   background: none;
   border: none;
-  padding: 8px;
+  padding: 6px;
   color: var(--ft-text-title);
   cursor: pointer;
   border-radius: 8px;
@@ -227,7 +272,26 @@
   background-color: var(--ft-bg-subtle);
 }
 
-/* Mobile Dropdown Drawer */
+/* Mobile Dropdown Drawer & Backdrop */
+.ft-nav-mobile-backdrop {
+  position: fixed;
+  top: 74px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 998;
+  animation: ftFadeIn 0.2s ease forwards;
+}
+
+@media (max-width: 480px) {
+  .ft-nav-mobile-backdrop {
+    top: 66px;
+  }
+}
+
 .ft-nav-mobile-menu {
   display: none;
 }
@@ -254,13 +318,16 @@
     border-bottom: 1px solid var(--ft-border);
     box-shadow: 0 16px 28px rgba(15, 23, 42, 0.08);
     padding: 20px 24px 28px;
+    z-index: 999;
+    max-height: calc(100vh - 74px);
+    overflow-y: auto;
     animation: ftSlideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .ft-mobile-nav-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     list-style: none;
     padding: 0;
     margin: 0 0 20px 0;
@@ -274,6 +341,7 @@
     white-space: nowrap;
     flex-shrink: 0;
     padding: 8px 0;
+    color: var(--ft-text-title);
   }
 
   .ft-mobile-actions {
@@ -287,6 +355,15 @@
   .ft-mobile-actions button {
     width: 100%;
     justify-content: center;
+    padding: 11px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ft-nav-mobile-menu {
+    top: 66px;
+    padding: 16px 16px 24px;
+    max-height: calc(100vh - 66px);
   }
 }
 
@@ -301,16 +378,26 @@
   }
 }
 
+@keyframes ftFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ==========================================================================
    2. HERO SECTION
    ========================================================================== */
 .ft-hero-section {
   position: relative;
-  padding: 80px 0 100px;
+  padding: 72px 0 88px;
   background: radial-gradient(circle at 80% 20%, rgba(52, 120, 246, 0.06) 0%, rgba(255, 255, 255, 0) 50%),
               radial-gradient(circle at 10% 80%, rgba(52, 120, 246, 0.04) 0%, rgba(255, 255, 255, 0) 40%),
               #FFFFFF;
   overflow: hidden;
+  width: 100%;
 }
 
 .ft-hero-grid {
@@ -318,10 +405,12 @@
   grid-template-columns: 1.05fr 1.15fr;
   gap: 48px;
   align-items: center;
+  width: 100%;
 }
 
 .ft-hero-content {
   text-align: left;
+  width: 100%;
 }
 
 /* Eyebrow Badge with Dot Element */
@@ -361,13 +450,15 @@
   transform: scale(1.25);
 }
 
+/* Hero Headline */
 .ft-hero-title {
-  font-size: 3.25rem;
+  font-size: 3.15rem;
   font-weight: 800;
   color: var(--ft-text-title);
-  line-height: 1.15;
+  line-height: 1.16;
   letter-spacing: -0.03em;
-  margin: 0 0 20px 0;
+  margin: 0 0 18px 0;
+  word-break: break-word;
 }
 
 .ft-hero-title-highlight {
@@ -377,10 +468,10 @@
 }
 
 .ft-hero-description {
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   line-height: 1.65;
   color: var(--ft-text-muted);
-  margin: 0 0 32px 0;
+  margin: 0 0 28px 0;
   max-width: 520px;
 }
 
@@ -390,7 +481,7 @@
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .ft-btn-hero-primary {
@@ -398,15 +489,15 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
-  font-size: 1rem;
+  padding: 13px 26px;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #FFFFFF;
   background: var(--ft-primary);
   border: 1px solid var(--ft-primary);
   border-radius: var(--ft-radius-md);
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(52, 120, 246, 0.28);
+  box-shadow: 0 8px 20px rgba(52, 120, 246, 0.25);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -414,7 +505,7 @@
   background: var(--ft-primary-hover);
   border-color: var(--ft-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(52, 120, 246, 0.35);
+  box-shadow: 0 12px 28px rgba(52, 120, 246, 0.32);
 }
 
 .ft-btn-hero-secondary {
@@ -422,8 +513,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 26px;
-  font-size: 1rem;
+  padding: 13px 24px;
+  font-size: 0.98rem;
   font-weight: 600;
   color: var(--ft-text-title);
   background: #FFFFFF;
@@ -445,9 +536,9 @@
 .ft-hero-trust {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
-  padding-top: 10px;
+  padding-top: 6px;
 }
 
 .ft-trust-item {
@@ -464,12 +555,86 @@
   flex-shrink: 0;
 }
 
+/* Hero Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .ft-hero-grid {
+    gap: 36px;
+  }
+  .ft-floating-badge {
+    display: none !important;
+  }
+}
+
+@media (max-width: 990px) {
+  .ft-hero-section {
+    padding: 56px 0 72px;
+  }
+
+  .ft-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ft-hero-title {
+    font-size: 2.35rem;
+    line-height: 1.2;
+  }
+
+  .ft-hero-description {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 580px) {
+  .ft-hero-section {
+    padding: 40px 0 56px;
+  }
+
+  .ft-hero-title {
+    font-size: 1.95rem;
+    line-height: 1.22;
+  }
+
+  .ft-hero-description {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .ft-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .ft-btn-hero-primary,
+  .ft-btn-hero-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ft-hero-trust {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ft-hero-title {
+    font-size: 1.68rem;
+  }
+}
+
 /* ==========================================================================
    DASHBOARD MOCKUP COMPONENT
    ========================================================================== */
 .ft-mockup-wrapper {
   position: relative;
   perspective: 1000px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .ft-dashboard-mockup {
@@ -480,6 +645,8 @@
               0 10px 20px -8px rgba(15, 23, 42, 0.06);
   overflow: hidden;
   position: relative;
+  width: 100%;
+  box-sizing: border-box;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -504,6 +671,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .ft-mockup-dot {
@@ -527,6 +695,7 @@
   padding: 3px 12px;
   border-radius: 6px;
   border: 1px solid var(--ft-border-subtle);
+  white-space: nowrap;
 }
 
 .ft-mockup-window-badge {
@@ -536,12 +705,25 @@
   background-color: var(--ft-income-light);
   padding: 2px 8px;
   border-radius: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .ft-mockup-window-badge {
+    display: none;
+  }
 }
 
 /* Mockup Body Content */
 .ft-mockup-body {
   padding: 18px;
   background-color: #FAFAFC;
+}
+
+@media (max-width: 480px) {
+  .ft-mockup-body {
+    padding: 14px 12px;
+  }
 }
 
 /* Mockup Greeting */
@@ -576,6 +758,16 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 440px) {
+  .ft-mockup-greeting {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 }
 
 /* 4 Mini Stat Cards */
@@ -616,6 +808,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .ft-mockup-stat-val {
@@ -623,6 +816,7 @@
   font-weight: 800;
   color: var(--ft-text-title);
   line-height: 1.1;
+  word-break: break-word;
 }
 
 .ft-mockup-stat-badge {
@@ -631,6 +825,23 @@
   padding: 1px 6px;
   border-radius: 4px;
   align-self: flex-start;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .ft-mockup-stat {
+    padding: 8px 10px;
+  }
+  .ft-mockup-stat-val {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .ft-mockup-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
 }
 
 /* Mockup Split Grid (Chart + Recent Transactions) */
@@ -638,6 +849,13 @@
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .ft-mockup-split {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 
 .ft-mockup-box {
@@ -732,6 +950,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .ft-mockup-tx-info {
@@ -744,6 +963,7 @@
   font-weight: 600;
   color: var(--ft-text-title);
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .ft-mockup-tx-date {
@@ -754,6 +974,7 @@
 .ft-mockup-tx-amt {
   font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .ft-mockup-tx-amt.income { color: var(--ft-income); }
@@ -792,6 +1013,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .ft-floating-text {
@@ -803,12 +1025,14 @@
   font-size: 0.68rem;
   font-weight: 600;
   color: var(--ft-text-muted);
+  white-space: nowrap;
 }
 
 .ft-floating-val {
   font-size: 0.86rem;
   font-weight: 800;
   color: var(--ft-text-title);
+  white-space: nowrap;
 }
 
 @keyframes ftFloat {
@@ -816,36 +1040,23 @@
   100% { transform: translateY(-8px); }
 }
 
-@media (max-width: 990px) {
-  .ft-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .ft-hero-title {
-    font-size: 2.5rem;
-  }
-
-  .ft-floating-badge {
-    display: none;
-  }
-}
-
 /* ==========================================================================
    3. FITUR UNGGULAN (FEATURES) SECTION
    ========================================================================= */
 .ft-features-section {
-  padding: 96px 0;
+  padding: 88px 0;
   background-color: #F8FAFC;
   position: relative;
   border-top: 1px solid var(--ft-border-subtle);
   border-bottom: 1px solid var(--ft-border-subtle);
+  width: 100%;
 }
 
 .ft-section-header {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto 56px auto;
+  margin: 0 auto 48px auto;
+  width: 100%;
 }
 
 .ft-section-badge {
@@ -869,6 +1080,7 @@
   line-height: 1.22;
   letter-spacing: -0.025em;
   margin: 0 0 16px 0;
+  word-break: break-word;
 }
 
 .ft-section-subtitle {
@@ -883,13 +1095,14 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  width: 100%;
 }
 
 .ft-feature-card {
   background: #FFFFFF;
   border: 1px solid var(--ft-border);
   border-radius: var(--ft-radius-lg);
-  padding: 30px 26px;
+  padding: 28px 24px;
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.28s ease;
@@ -897,6 +1110,8 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
 }
 
 .ft-feature-card:hover {
@@ -933,7 +1148,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  flex-shrink: 0;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -953,20 +1169,38 @@
   line-height: 1.55;
   color: var(--ft-text-muted);
   margin: 0;
+  flex-grow: 1;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
+  .ft-features-section {
+    padding: 68px 0;
+  }
   .ft-features-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .ft-section-title {
+    font-size: 1.95rem;
   }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 600px) {
+  .ft-features-section {
+    padding: 52px 0;
+  }
   .ft-features-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
   .ft-section-title {
-    font-size: 1.85rem;
+    font-size: 1.65rem;
+  }
+  .ft-section-subtitle {
+    font-size: 0.92rem;
+  }
+  .ft-feature-card {
+    padding: 22px 18px;
   }
 }
 
@@ -974,8 +1208,9 @@
    4. PREVIEW DASHBOARD SECTION
    ========================================================================== */
 .ft-preview-section {
-  padding: 96px 0;
+  padding: 88px 0;
   background-color: #FFFFFF;
+  width: 100%;
 }
 
 .ft-preview-container {
@@ -983,8 +1218,10 @@
               #F8FAFC;
   border: 1px solid var(--ft-border);
   border-radius: 24px;
-  padding: 40px;
+  padding: 36px;
   box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .ft-preview-inner {
@@ -996,7 +1233,9 @@
   border-radius: 16px;
   padding: 24px;
   box-shadow: var(--ft-shadow-sm);
-  margin-bottom: 32px;
+  margin-bottom: 28px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Preview Sidebar */
@@ -1041,18 +1280,22 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
+  min-width: 0;
 }
 
 .ft-preview-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
 }
 
 .ft-preview-stats-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
+  width: 100%;
 }
 
 .ft-preview-stat-card {
@@ -1060,6 +1303,7 @@
   border: 1px solid #E2E8F0;
   border-radius: 10px;
   padding: 12px;
+  min-width: 0;
 }
 
 .ft-preview-stat-top {
@@ -1079,6 +1323,7 @@
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--ft-text-title);
+  word-break: break-word;
 }
 
 .ft-preview-stat-sub {
@@ -1091,6 +1336,7 @@
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 14px;
+  width: 100%;
 }
 
 .ft-preview-panel {
@@ -1098,6 +1344,7 @@
   border: 1px solid #E2E8F0;
   border-radius: 10px;
   padding: 16px;
+  min-width: 0;
 }
 
 .ft-preview-panel-head {
@@ -1115,6 +1362,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+  width: 100%;
 }
 
 .ft-highlight-box {
@@ -1153,9 +1401,18 @@
   line-height: 1.4;
 }
 
+/* Preview Responsive Adjustments */
 @media (max-width: 900px) {
+  .ft-preview-section {
+    padding: 68px 0;
+  }
+  .ft-preview-container {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
   .ft-preview-inner {
     grid-template-columns: 1fr;
+    padding: 18px 14px;
   }
   .ft-preview-sidebar {
     display: none;
@@ -1168,6 +1425,35 @@
   }
   .ft-preview-highlights {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ft-preview-section {
+    padding: 52px 0;
+  }
+  .ft-preview-container {
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+  .ft-preview-inner {
+    padding: 14px 10px;
+  }
+  .ft-preview-top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .ft-preview-stats-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ft-preview-container {
+    padding: 12px 8px;
   }
 }
 
@@ -1175,29 +1461,32 @@
    5. CARA KERJA (HOW IT WORKS) SECTION
    ========================================================================== */
 .ft-how-section {
-  padding: 96px 0;
+  padding: 88px 0;
   background-color: #F8FAFC;
   border-top: 1px solid var(--ft-border-subtle);
+  width: 100%;
 }
 
 .ft-steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: 28px;
   position: relative;
+  width: 100%;
 }
 
 .ft-step-card {
   background: #FFFFFF;
   border: 1px solid var(--ft-border);
   border-radius: var(--ft-radius-lg);
-  padding: 36px 28px;
+  padding: 32px 24px;
   text-align: center;
   position: relative;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-sizing: border-box;
 }
 
 .ft-step-card:hover {
@@ -1218,7 +1507,8 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 14px rgba(52, 120, 246, 0.3);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  flex-shrink: 0;
 }
 
 .ft-step-icon-wrap {
@@ -1230,7 +1520,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
 }
 
 .ft-step-title {
@@ -1248,9 +1539,21 @@
 }
 
 @media (max-width: 860px) {
+  .ft-how-section {
+    padding: 64px 0;
+  }
   .ft-steps-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
+  }
+  .ft-step-card {
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 580px) {
+  .ft-how-section {
+    padding: 48px 0;
   }
 }
 
@@ -1258,8 +1561,9 @@
    6. TENTANG SECTION
    ========================================================================== */
 .ft-about-section {
-  padding: 96px 0;
+  padding: 88px 0;
   background-color: #FFFFFF;
+  width: 100%;
 }
 
 .ft-about-grid {
@@ -1267,6 +1571,7 @@
   grid-template-columns: 1.1fr 0.9fr;
   gap: 48px;
   align-items: center;
+  width: 100%;
 }
 
 .ft-about-content {
@@ -1277,6 +1582,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+  width: 100%;
 }
 
 .ft-about-stat-card {
@@ -1309,9 +1615,25 @@
 }
 
 @media (max-width: 860px) {
+  .ft-about-section {
+    padding: 64px 0;
+  }
   .ft-about-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 580px) {
+  .ft-about-section {
+    padding: 48px 0;
+  }
+  .ft-about-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ft-about-stat-card {
+    padding: 18px 16px;
   }
 }
 
@@ -1319,8 +1641,9 @@
    7. CALL TO ACTION (CTA) SECTION
    ========================================================================== */
 .ft-cta-section {
-  padding: 60px 0 96px;
+  padding: 60px 0 88px;
   background-color: #FFFFFF;
+  width: 100%;
 }
 
 .ft-cta-card {
@@ -1332,6 +1655,8 @@
   position: relative;
   overflow: hidden;
   box-shadow: 0 20px 45px -10px rgba(29, 78, 216, 0.4);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .ft-cta-card::before {
@@ -1347,11 +1672,12 @@
 }
 
 .ft-cta-title {
-  font-size: 2.5rem;
+  font-size: 2.4rem;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.02em;
   margin: 0 0 16px 0;
+  word-break: break-word;
 }
 
 .ft-cta-subtitle {
@@ -1373,8 +1699,9 @@
 .ft-btn-cta-white {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 15px 32px;
+  padding: 14px 30px;
   font-size: 1rem;
   font-weight: 700;
   color: #1D4ED8;
@@ -1395,8 +1722,9 @@
 .ft-btn-cta-outline {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 15px 28px;
+  padding: 14px 26px;
   font-size: 1rem;
   font-weight: 600;
   color: #FFFFFF;
@@ -1413,11 +1741,45 @@
 }
 
 @media (max-width: 680px) {
+  .ft-cta-section {
+    padding: 40px 0 64px;
+  }
   .ft-cta-card {
     padding: 44px 24px;
+    border-radius: 18px;
   }
   .ft-cta-title {
-    font-size: 1.9rem;
+    font-size: 1.85rem;
+  }
+  .ft-cta-subtitle {
+    font-size: 0.98rem;
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ft-cta-section {
+    padding: 32px 0 48px;
+  }
+  .ft-cta-card {
+    padding: 32px 18px;
+  }
+  .ft-cta-title {
+    font-size: 1.55rem;
+  }
+  .ft-cta-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+  .ft-cta-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  .ft-btn-cta-white,
+  .ft-btn-cta-outline {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -1428,13 +1790,15 @@
   background-color: #FFFFFF;
   border-top: 1px solid var(--ft-border);
   padding: 64px 0 32px 0;
+  width: 100%;
 }
 
 .ft-footer-top {
   display: grid;
   grid-template-columns: 1.8fr 1fr 1fr 1fr;
   gap: 48px;
-  margin-bottom: 48px;
+  margin-bottom: 44px;
+  width: 100%;
 }
 
 .ft-footer-brand-col {
@@ -1464,7 +1828,7 @@
   color: var(--ft-text-title);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin: 0 0 18px 0;
+  margin: 0 0 16px 0;
 }
 
 .ft-footer-links {
@@ -1495,26 +1859,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 28px;
+  padding-top: 24px;
   border-top: 1px solid var(--ft-border-subtle);
   font-size: 0.82rem;
   color: var(--ft-text-muted);
+  width: 100%;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .ft-footer-top {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
+  .ft-landing-footer {
+    padding: 48px 0 28px;
+  }
   .ft-footer-top {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
   .ft-footer-bottom {
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     text-align: center;
   }
 }

@@ -133,10 +133,16 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
           </button>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Mobile Dropdown Menu with Backdrop */}
         {isMobileMenuOpen && (
-          <div className="ft-nav-mobile-menu">
-            <ul className="ft-mobile-nav-list">
+          <>
+            <div
+              className="ft-nav-mobile-backdrop"
+              onClick={() => setIsMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <div className="ft-nav-mobile-menu">
+              <ul className="ft-mobile-nav-list">
               <li>
                 <button
                   type="button"
@@ -224,6 +230,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
               )}
             </div>
           </div>
+        </>
         )}
       </div>
     </header>
