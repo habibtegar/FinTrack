@@ -70,13 +70,6 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             <button
               type="button"
               className="ft-nav-link"
-              onClick={() => handleNavClick('preview')}
-            >
-              Preview
-            </button>
-            <button
-              type="button"
-              className="ft-nav-link"
               onClick={() => handleNavClick('cara-kerja')}
             >
               Cara Kerja
@@ -158,15 +151,6 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
                   onClick={() => handleNavClick('fitur')}
                 >
                   Fitur Unggulan
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="ft-nav-link"
-                  onClick={() => handleNavClick('preview')}
-                >
-                  Preview Dashboard
                 </button>
               </li>
               <li>

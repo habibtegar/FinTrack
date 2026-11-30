@@ -2,7 +2,6 @@ import React from 'react';
 import { LandingNavbar } from './components/LandingNavbar';
 import { HeroSection } from './components/HeroSection';
 import { FeaturesSection } from './components/FeaturesSection';
-import { PreviewSection } from './components/PreviewSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { AboutSection } from './components/AboutSection';
 import { CtaSection } from './components/CtaSection';
@@ -46,10 +45,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* 3. Fitur Unggulan Section */}
         <FeaturesSection />
 
-        {/* 4. Preview Dashboard Section */}
-        <PreviewSection />
-
-        {/* 5. Cara Kerja Section */}
+        {/* 4. Cara Kerja Section */}
         <HowItWorksSection />
 
         {/* 6. Tentang Section */}

@@ -61,15 +61,6 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
                 <button
                   type="button"
                   className="ft-footer-link"
-                  onClick={() => scrollToSection('preview')}
-                >
-                  Preview Dashboard
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="ft-footer-link"
                   onClick={() => scrollToSection('cara-kerja')}
                 >
                   Cara Kerja
