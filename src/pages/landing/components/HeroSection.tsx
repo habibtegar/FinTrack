@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ChevronDown, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, CheckCircle2 } from 'lucide-react';
 import { DashboardMockup } from './DashboardMockup';
 
 interface HeroSectionProps {
@@ -17,9 +17,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="ft-hero-grid">
           {/* Left Column: Headline & Actions */}
           <div className="ft-hero-content">
-            {/* Pill Badge */}
+            {/* Subtle Eyebrow Badge with Dot Element */}
             <div className="ft-hero-badge">
-              <Sparkles size={14} />
+              <span className="ft-hero-badge-dot" aria-hidden="true" />
               <span>Aplikasi Manajemen Keuangan Modern</span>
             </div>
 
