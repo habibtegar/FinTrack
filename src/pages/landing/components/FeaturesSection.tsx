@@ -1,0 +1,92 @@
+import React from 'react';
+import {
+  ArrowLeftRight,
+  PieChart,
+  SlidersHorizontal,
+  PiggyBank,
+  RefreshCw,
+  FileSpreadsheet,
+} from 'lucide-react';
+
+interface FeatureItem {
+  id: string;
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}
+
+export const FeaturesSection: React.FC = () => {
+  const features: FeatureItem[] = [
+    {
+      id: 'transactions',
+      icon: <ArrowLeftRight size={24} />,
+      title: 'Manajemen Transaksi',
+      description:
+        'Catat setiap pemasukan dan pengeluaran harian dengan cepat. Lengkap dengan pencarian instan, filter rentang tanggal, dan pengelompokan kategori yang fleksibel.',
+    },
+    {
+      id: 'analytics',
+      icon: <PieChart size={24} />,
+      title: 'Analisis Keuangan',
+      description:
+        'Pahami ke mana aliran dana Anda melalui grafik arus kas interaktif, rasio tabungan otomatis, dan diagram distribusi pengeluaran yang mudah dipahami.',
+    },
+    {
+      id: 'budgets',
+      icon: <SlidersHorizontal size={24} />,
+      title: 'Anggaran Bulanan',
+      description:
+        'Tetapkan batas pengeluaran per kategori setiap bulan. Hindari pemborosan dengan indikator visual saat pengeluaran mendekati batas yang ditentukan.',
+    },
+    {
+      id: 'savings',
+      icon: <PiggyBank size={24} />,
+      title: 'Target Tabungan',
+      description:
+        'Rencanakan dana darurat, liburan, atau gadget impian Anda. Pantau persentase pencapaian secara berkala hingga tujuan tabungan tercapai 100%.',
+    },
+    {
+      id: 'recurring',
+      icon: <RefreshCw size={24} />,
+      title: 'Transaksi Berulang',
+      description:
+        'Kelola tagihan rutin berkala seperti sewa, internet, asuransi, dan langganan bulanan tanpa risiko lupa atau terlewat tanggal pembayaran.',
+    },
+    {
+      id: 'reports',
+      icon: <FileSpreadsheet size={24} />,
+      title: 'Laporan Keuangan',
+      description:
+        'Dapatkan rekapitulasi arus kas yang rapi kapan saja dan ekspor seluruh riwayat transaksi ke dalam format file CSV dengan satu klik mudah.',
+    },
+  ];
+
+  return (
+    <section id="fitur" className="ft-features-section">
+      <div className="ft-landing-container">
+        {/* Section Header */}
+        <div className="ft-section-header">
+          <span className="ft-section-badge">Fitur Unggulan</span>
+          <h2 className="ft-section-title">
+            Semua Kebutuhan Finansialmu dalam Satu Platform
+          </h2>
+          <p className="ft-section-subtitle">
+            Dirancang secara teliti untuk memberikan kemudahan, kecepatan, dan
+            kenyamanan maksimal dalam mengontrol keuangan pribadi Anda setiap hari.
+          </p>
+        </div>
+
+        {/* 6 Feature Cards Grid */}
+        <div className="ft-features-grid">
+          {features.map((item) => (
+            <div key={item.id} className="ft-feature-card">
+              <div className="ft-feature-icon-wrap">{item.icon}</div>
+              <h3 className="ft-feature-title">{item.title}</h3>
+              <p className="ft-feature-desc">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};

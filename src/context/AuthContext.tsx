@@ -68,7 +68,41 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [authView, setAuthView] = useState<AuthView>('login');
+  const [authView, setAuthViewState] = useState<AuthView>(() => {
+    try {
+      const cleanPath = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
+      if (cleanPath === '/login') return 'login';
+      if (cleanPath === '/register') return 'register';
+      return 'landing';
+    } catch {
+      return 'landing';
+    }
+  });
+
+  const setAuthView = useCallback((view: AuthView) => {
+    setAuthViewState(view);
+    const target = view === 'login' ? '/login' : view === 'register' ? '/register' : '/';
+    if (window.location.pathname !== target) {
+      window.history.pushState({}, '', target);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+  }, []);
+
+  // Listen to browser Back / Forward buttons
+  useEffect(() => {
+    const handlePopState = () => {
+      const cleanPath = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
+      if (cleanPath === '/login') {
+        setAuthViewState('login');
+      } else if (cleanPath === '/register') {
+        setAuthViewState('register');
+      } else if (cleanPath === '/' || cleanPath === '/landing') {
+        setAuthViewState('landing');
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Ensure demo users exist in localStorage
   useEffect(() => {
@@ -132,6 +166,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         localStorage.removeItem(STORAGE_KEYS.REMEMBER_EMAIL);
       }
 
+      const cleanPath = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
+      if (cleanPath === '/login' || cleanPath === '/register') {
+        window.history.pushState({}, '', '/dashboard');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      }
+
       setIsLoading(false);
       return { success: true };
     } catch {
@@ -192,6 +232,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setIsAuthenticated(true);
       localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(activeUser));
 
+      const cleanPath = window.location.pathname.toLowerCase().replace(/\/$/, '') || '/';
+      if (cleanPath === '/login' || cleanPath === '/register') {
+        window.history.pushState({}, '', '/dashboard');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      }
+
       setIsLoading(false);
       return { success: true };
     } catch {
@@ -209,7 +255,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
     sessionStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
     setAuthView('login');
-  }, []);
+  }, [setAuthView]);
 
   const updateActiveUser = useCallback((partial: Partial<User>) => {
     setUser((prev) => {

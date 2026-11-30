@@ -30,4 +30,4 @@ export interface AuthResponse {
   error?: string;
 }
 
-export type AuthView = 'login' | 'register';
+export type AuthView = 'login' | 'register' | 'landing';
