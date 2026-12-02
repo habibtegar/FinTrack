@@ -128,7 +128,10 @@ export const AccountsPage: React.FC = () => {
       {/* Page Header */}
       <div className="ft-page-header">
         <div className="ft-page-header-content">
-          <h1 className="ft-page-title">Rekening Saya</h1>
+          <span className="ft-eyebrow">Sumber Dana</span>
+          <h1 className="ft-page-title">
+            Rekening <span className="ft-serif-accent">Saya</span>
+          </h1>
           <p className="ft-page-subtitle">
             Kelola dompet tunai, rekening bank, dan saldo e-wallet secara mandiri dan terintegrasi.
           </p>

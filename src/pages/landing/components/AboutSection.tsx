@@ -8,9 +8,10 @@ export const AboutSection: React.FC = () => {
         <div className="ft-about-grid">
           {/* Left: About Text */}
           <div className="ft-about-content">
-            <span className="ft-section-badge">Tentang FinTrack</span>
+            <span className="ft-eyebrow">Tentang FinTrack</span>
             <h2 className="ft-section-title">
-              Membantu Setiap Orang Mencapai Kebebasan Finansial
+              Membantu Setiap Orang Mencapai{' '}
+              <span className="ft-serif-accent">Kebebasan Finansial.</span>
             </h2>
             <p className="ft-hero-description" style={{ marginBottom: '18px' }}>
               FinTrack lahir dari kebutuhan akan aplikasi pencatatan keuangan yang

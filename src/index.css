@@ -10,6 +10,7 @@
 
 :root {
   --ft-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ft-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
 }
 
 #root {

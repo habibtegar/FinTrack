@@ -124,7 +124,9 @@
   border: 1px solid var(--ft-border);
   border-radius: var(--ft-radius-lg);
   box-shadow: var(--ft-shadow-xs);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
 
@@ -142,12 +144,12 @@
 }
 
 .ft-card-header {
-  padding: 18px 22px;
+  padding: 20px 26px;
   border-bottom: 1px solid var(--ft-border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 18px;
 }
 
 .ft-card-title-wrap {
@@ -156,20 +158,23 @@
 }
 
 .ft-card-title {
-  font-size: 1.02rem;
-  font-weight: 700;
+  font-family: var(--ft-font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
   color: var(--ft-text-title);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .ft-card-subtitle {
   font-size: 0.78rem;
   color: var(--ft-text-muted);
-  margin-top: 2px;
+  margin-top: 3px;
+  line-height: 1.45;
 }
 
 .ft-card-body {
-  padding: 22px;
+  padding: 24px 26px;
 }
 
 .ft-card-pad-none .ft-card-body {
@@ -177,11 +182,11 @@
 }
 
 .ft-card-pad-sm .ft-card-body {
-  padding: 14px 16px;
+  padding: 16px 18px;
 }
 
 .ft-card-pad-lg .ft-card-body {
-  padding: 28px;
+  padding: 30px;
 }
 
 /* =========================================
@@ -283,7 +288,7 @@
 }
 
 .ft-modal-header {
-  padding: 18px 24px;
+  padding: 20px 26px;
   border-bottom: 1px solid var(--ft-border-subtle);
   display: flex;
   align-items: center;
@@ -291,10 +296,12 @@
 }
 
 .ft-modal-title {
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-family: var(--ft-font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
   color: var(--ft-text-title);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .ft-modal-subtitle {
@@ -860,11 +867,11 @@
 }
 
 .ft-tx-table th {
-  background-color: #F8FAFC;
-  padding: 13px 18px;
-  font-size: 0.76rem;
+  background-color: var(--ft-bg-body);
+  padding: 15px 20px;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
   color: var(--ft-text-muted);
   text-transform: uppercase;
   border-bottom: 1px solid var(--ft-border);
@@ -880,7 +887,7 @@
 }
 
 .ft-tx-table td {
-  padding: 14px 18px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--ft-border-subtle);
   vertical-align: middle;
 }
@@ -958,6 +965,7 @@
 .ft-table-amount {
   font-weight: 700;
   font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
   gap: 3px;

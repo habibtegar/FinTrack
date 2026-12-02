@@ -198,7 +198,10 @@ export const CalendarPage: React.FC = () => {
       {/* 1. Page Header */}
       <div className="ft-page-header">
         <div>
-          <h2 className="ft-page-title">Kalender Transaksi</h2>
+          <span className="ft-eyebrow">Linimasa Harian</span>
+          <h2 className="ft-page-title">
+            Kalender <span className="ft-serif-accent">Transaksi</span>
+          </h2>
           <p className="ft-page-subtitle">
             Pantau arus kas harian dan rincian transaksi Anda per tanggal secara visual.
           </p>

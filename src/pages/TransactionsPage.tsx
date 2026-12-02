@@ -63,9 +63,12 @@ export const TransactionsPage: React.FC = () => {
     <div className="ft-page ft-transactions-page">
       <div className="ft-page-header">
         <div>
-          <h2 className="ft-page-title">Riwayat Transaksi</h2>
+          <span className="ft-eyebrow">Mutasi &amp; Arus Kas</span>
+          <h2 className="ft-page-title">
+            Riwayat <span className="ft-serif-accent">Transaksi</span>
+          </h2>
           <p className="ft-page-subtitle">
-            Kelola, telusuri, dan saring seluruh transaksi pemasukan serta pengeluaran.
+            Kelola, telusuri, dan saring seluruh transaksi pemasukan, pengeluaran, serta transfer rekening.
           </p>
         </div>
 

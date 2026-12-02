@@ -29,24 +29,29 @@ export const HowItWorksSection: React.FC = () => {
   return (
     <section id="cara-kerja" className="ft-how-section">
       <div className="ft-landing-container">
-        {/* Section Header */}
-        <div className="ft-section-header">
-          <span className="ft-section-badge">Cara Kerja</span>
-          <h2 className="ft-section-title">
-            Tiga Langkah Praktis Memulai FinTrack
-          </h2>
+        {/* Editorial Split Section Header */}
+        <div className="ft-section-header ft-section-header-split">
+          <div className="ft-section-header-left">
+            <span className="ft-eyebrow">Cara Kerja</span>
+            <h2 className="ft-section-title">
+              Tiga Langkah Praktis{' '}
+              <span className="ft-serif-accent">Memulai FinTrack.</span>
+            </h2>
+          </div>
           <p className="ft-section-subtitle">
             Alur yang simpel dan intuitif untuk membantu Anda memulai kebiasaan
             keuangan yang lebih teratur tanpa proses rumit.
           </p>
         </div>
 
-        {/* Steps Grid */}
+        {/* Hairline-Divided Editorial Steps Grid */}
         <div className="ft-steps-grid">
           {steps.map((item) => (
             <div key={item.step} className="ft-step-card">
-              <div className="ft-step-number-badge">{item.step}</div>
-              <div className="ft-step-icon-wrap">{item.icon}</div>
+              <div className="ft-step-top-row">
+                <div className="ft-step-icon-wrap">{item.icon}</div>
+                <span className="ft-step-index">{item.step}</span>
+              </div>
               <h3 className="ft-step-title">{item.title}</h3>
               <p className="ft-step-desc">{item.description}</p>
             </div>

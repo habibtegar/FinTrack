@@ -41,14 +41,15 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div className="ft-page ft-dashboard-page">
-      {/* Clean Professional Dashboard Header */}
+      {/* Editorial Minimalist Dashboard Header */}
       <div className="ft-page-header ft-dashboard-header">
         <div className="ft-dashboard-greeting-wrap">
+          <span className="ft-eyebrow">Ringkasan Finansial &middot; Hari Ini</span>
           <h2 className="ft-page-title ft-greeting-title">
-            Ringkasan Finansialmu, {displayName}!
+            Ringkasan Finansialmu, <span className="ft-serif-accent">{displayName}.</span>
           </h2>
           <p className="ft-page-subtitle ft-greeting-sub">
-            Berikut ringkasan kondisi keuanganmu hari ini.
+            Pantau kondisi arus kas, total saldo rekening, dan progres target tabunganmu secara terstruktur.
           </p>
         </div>
 

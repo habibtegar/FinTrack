@@ -3,18 +3,30 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Accounts Page Hero Card
+   Accounts Page Structure & Hero Card
    -------------------------------------------------------------------------- */
+.ft-accounts-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.ft-page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .ft-accounts-hero-card {
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 100%);
   border: 1px solid #dbeafe;
-  border-radius: var(--ft-radius-lg, 16px);
-  padding: 24px 28px;
-  margin-bottom: 28px;
-  box-shadow: 0 4px 18px rgba(52, 120, 246, 0.06);
+  border-radius: var(--ft-radius-lg, 14px);
+  padding: 28px 32px;
+  box-shadow: var(--ft-shadow-xs);
   gap: 24px;
   flex-wrap: wrap;
 }
@@ -82,10 +94,11 @@
 }
 
 .ft-accounts-hero-amount {
-  font-size: 2rem;
+  font-size: 2.1rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--ft-text-primary, #0f172a);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.15;
 }
 
@@ -195,8 +208,10 @@
 }
 
 .ft-accounts-section-title {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-family: var(--ft-font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ft-text-primary, #0f172a);
   margin: 0 0 4px 0;
 }
@@ -345,10 +360,11 @@
 }
 
 .ft-account-card-balance-value {
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--ft-text-primary, #0f172a);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 [data-theme='dark'] .ft-account-card-balance-value {
@@ -771,11 +787,13 @@
 }
 
 .ft-account-detail-name {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: var(--ft-font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ft-text-primary, #0f172a);
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 [data-theme='dark'] .ft-account-detail-name {
@@ -916,8 +934,10 @@
 }
 
 .ft-account-history-title {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-family: var(--ft-font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ft-text-primary, #0f172a);
   margin: 0;
 }

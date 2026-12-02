@@ -37,7 +37,7 @@ export const StatCard: React.FC<StatCardProps> = ({
           {icon}
         </div>
       </div>
-      <div className="ft-stat-value">{amount}</div>
+      <div className="ft-stat-value ft-tabular">{amount}</div>
       {(subtitle || badgeText) && (
         <div className="ft-stat-bottom">
           {badgeText && (

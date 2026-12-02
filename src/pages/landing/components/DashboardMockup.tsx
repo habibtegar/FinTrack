@@ -7,7 +7,6 @@ import {
   Plus,
   ArrowUpRight,
   ArrowDownRight,
-  CheckCircle2,
 } from 'lucide-react';
 
 export const DashboardMockup: React.FC = () => {
@@ -22,34 +21,6 @@ export const DashboardMockup: React.FC = () => {
 
   return (
     <div className="ft-mockup-wrapper">
-      {/* Floating Badge 1 - Target Tabungan */}
-      <div className="ft-floating-badge ft-floating-badge-2">
-        <div
-          className="ft-floating-icon"
-          style={{ backgroundColor: 'rgba(139, 92, 246, 0.12)', color: '#8B5CF6' }}
-        >
-          <PiggyBank size={18} />
-        </div>
-        <div className="ft-floating-text">
-          <span className="ft-floating-label">Target Dana Darurat</span>
-          <span className="ft-floating-val">85% Tercapai</span>
-        </div>
-      </div>
-
-      {/* Floating Badge 2 - Financial Health */}
-      <div className="ft-floating-badge ft-floating-badge-1">
-        <div
-          className="ft-floating-icon"
-          style={{ backgroundColor: 'rgba(16, 185, 129, 0.12)', color: '#10B981' }}
-        >
-          <CheckCircle2 size={18} />
-        </div>
-        <div className="ft-floating-text">
-          <span className="ft-floating-label">Status Arus Kas</span>
-          <span className="ft-floating-val">Sangat Sehat (+90%)</span>
-        </div>
-      </div>
-
       {/* Main SaaS Window Frame */}
       <div className="ft-dashboard-mockup">
         {/* Window Chrome Header */}

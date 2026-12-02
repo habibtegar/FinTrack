@@ -121,7 +121,10 @@ export const AnalyticsPage: React.FC = () => {
       {/* Page Header with Period Filter & CSV Export */}
       <div className="ft-page-header">
         <div>
-          <h2 className="ft-page-title">Statistik & Analisis Keuangan</h2>
+          <span className="ft-eyebrow">Wawasan &amp; Laporan</span>
+          <h2 className="ft-page-title">
+            Statistik &amp; <span className="ft-serif-accent">Analisis Keuangan</span>
+          </h2>
           <p className="ft-page-subtitle">
             Pelajari pola arus kas, perbandingan performa antarbulan, dan distribusi belanja Anda.
           </p>

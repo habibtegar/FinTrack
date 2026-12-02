@@ -64,12 +64,15 @@ export const FeaturesSection: React.FC = () => {
   return (
     <section id="fitur" className="ft-features-section">
       <div className="ft-landing-container">
-        {/* Section Header */}
-        <div className="ft-section-header">
-          <span className="ft-section-badge">Fitur Unggulan</span>
-          <h2 className="ft-section-title">
-            Semua Kebutuhan Finansialmu dalam Satu Platform
-          </h2>
+        {/* Editorial Split Section Header */}
+        <div className="ft-section-header ft-section-header-split">
+          <div className="ft-section-header-left">
+            <span className="ft-eyebrow">Fitur Unggulan</span>
+            <h2 className="ft-section-title">
+              Semua Kebutuhan Finansialmu dalam{' '}
+              <span className="ft-serif-accent">Satu Platform.</span>
+            </h2>
+          </div>
           <p className="ft-section-subtitle">
             Dirancang secara teliti untuk memberikan kemudahan, kecepatan, dan
             kenyamanan maksimal dalam mengontrol keuangan pribadi Anda setiap hari.
@@ -78,9 +81,14 @@ export const FeaturesSection: React.FC = () => {
 
         {/* 6 Feature Cards Grid */}
         <div className="ft-features-grid">
-          {features.map((item) => (
+          {features.map((item, idx) => (
             <div key={item.id} className="ft-feature-card">
-              <div className="ft-feature-icon-wrap">{item.icon}</div>
+              <div className="ft-feature-card-top">
+                <div className="ft-feature-icon-wrap">{item.icon}</div>
+                <span className="ft-feature-index">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+              </div>
               <h3 className="ft-feature-title">{item.title}</h3>
               <p className="ft-feature-desc">{item.description}</p>
             </div>

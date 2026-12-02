@@ -14,7 +14,11 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
     <section className="ft-cta-section">
       <div className="ft-landing-container">
         <div className="ft-cta-card">
-          <h2 className="ft-cta-title">Mulai Kelola Keuanganmu Hari Ini.</h2>
+          <span className="ft-cta-eyebrow">Mulai Sekarang</span>
+          <h2 className="ft-cta-title">
+            Mulai Kelola Keuanganmu{' '}
+            <span className="ft-cta-title-italic">Hari Ini.</span>
+          </h2>
           <p className="ft-cta-subtitle">
             Kendalikan arus kas Anda, kurangi kekhawatiran finansial, dan wujudkan
             target tabungan masa depan bersama FinTrack. Gratis, cepat, dan mudah

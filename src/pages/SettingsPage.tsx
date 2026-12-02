@@ -26,7 +26,10 @@ export const SettingsPage: React.FC = () => {
     <div className="ft-page ft-settings-page">
       <div className="ft-page-header">
         <div>
-          <h2 className="ft-page-title">Profil & Pengaturan Akun</h2>
+          <span className="ft-eyebrow">Preferensi &amp; Keamanan</span>
+          <h2 className="ft-page-title">
+            Profil &amp; <span className="ft-serif-accent">Pengaturan Akun</span>
+          </h2>
           <p className="ft-page-subtitle">
             Kustomisasi profil akun, format mata uang, serta kelola keamanan dan cadangan data Anda.
           </p>

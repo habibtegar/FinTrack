@@ -67,7 +67,10 @@ export const CategoriesPage: React.FC = () => {
       {/* Header */}
       <div className="ft-page-header">
         <div>
-          <h2 className="ft-page-title">Kategori Keuangan</h2>
+          <span className="ft-eyebrow">Klasifikasi Dana</span>
+          <h2 className="ft-page-title">
+            Kategori <span className="ft-serif-accent">Keuangan</span>
+          </h2>
           <p className="ft-page-subtitle">
             Kelola dan kustomisasi pos pengeluaran dan sumber pemasukan untuk pelaporan yang rapi.
           </p>

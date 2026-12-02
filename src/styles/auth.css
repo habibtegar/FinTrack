@@ -72,12 +72,12 @@
 
 .ft-auth-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 450px;
   background-color: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 16px;
-  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.02), 0 10px 25px -5px rgba(15, 23, 42, 0.06);
-  padding: 36px 32px 30px;
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+  padding: 40px 36px 34px;
   display: flex;
   flex-direction: column;
   animation: ftAuthCardFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
@@ -130,19 +130,20 @@
 }
 
 .ft-auth-title {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-family: var(--ft-font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
   color: var(--ft-text-title, #0F172A);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
   margin: 0;
 }
 
 .ft-auth-subtitle {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--ft-text-muted, #64748B);
-  margin-top: 6px;
-  line-height: 1.45;
+  margin-top: 8px;
+  line-height: 1.55;
 }
 
 /* Error Alert Box */

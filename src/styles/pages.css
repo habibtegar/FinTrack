@@ -6,16 +6,17 @@
 .ft-page {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
 }
 
 .ft-page-header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   flex-wrap: wrap;
-  padding-bottom: 2px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ft-border-subtle);
 }
 
 .ft-dashboard-header {
@@ -28,43 +29,48 @@
 }
 
 .ft-greeting-title {
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-family: var(--ft-font-serif);
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 600;
   color: var(--ft-text-title);
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .ft-greeting-sub {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--ft-text-muted);
-  margin-top: 4px;
-  line-height: 1.35;
+  margin-top: 8px;
+  line-height: 1.55;
+  max-width: 580px;
 }
 
 .ft-dashboard-add-btn {
-  box-shadow: 0 4px 12px rgba(52, 120, 246, 0.22);
-  transition: all 0.18s ease;
+  box-shadow: 0 4px 12px rgba(52, 120, 246, 0.2);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   flex-shrink: 0;
 }
 
 .ft-dashboard-add-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(52, 120, 246, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(52, 120, 246, 0.28);
 }
 
 .ft-page-title {
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-family: var(--ft-font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 600;
   color: var(--ft-text-title);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
 }
 
 .ft-page-subtitle {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--ft-text-muted);
-  margin-top: 4px;
+  margin-top: 6px;
+  line-height: 1.55;
+  max-width: 560px;
 }
 
 .ft-text-link-btn {
@@ -115,7 +121,7 @@
 .ft-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 20px;
 }
 
 @media (max-width: 1180px) {
@@ -140,13 +146,17 @@
   will-change: transform, box-shadow;
 }
 
+.ft-stat-card .ft-card-body {
+  padding: 22px 24px;
+}
+
 .ft-stat-card::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   background: var(--stat-accent, var(--ft-primary, #3478F6));
   opacity: 0;
   transform: scaleX(0);
@@ -157,10 +167,10 @@
 }
 
 .ft-stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 28px -6px rgba(15, 23, 42, 0.09), 0 6px 14px -3px rgba(15, 23, 42, 0.04);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.03);
   border-color: var(--ft-primary-border, #BFDBFE);
-  border-color: color-mix(in srgb, var(--stat-accent, #3478F6) 40%, var(--ft-border));
+  border-color: color-mix(in srgb, var(--stat-accent, #3478F6) 38%, var(--ft-border));
 }
 
 .ft-stat-card:hover::before {
@@ -172,26 +182,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .ft-stat-title {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.69rem;
+  font-weight: 700;
   color: var(--ft-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.1em;
   transition: color 0.2s ease;
 }
 
 .ft-stat-card:hover .ft-stat-title {
-  color: var(--ft-text-secondary);
+  color: var(--ft-text-title);
 }
 
 .ft-stat-icon-wrap {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--ft-radius-md);
+  border: 1px solid color-mix(in srgb, var(--stat-accent, #3478F6) 18%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -200,16 +211,16 @@
 }
 
 .ft-stat-card:hover .ft-stat-icon-wrap {
-  transform: scale(1.1) rotate(4deg);
-  box-shadow: 0 6px 16px -2px rgba(15, 23, 42, 0.12);
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
 }
 
 .ft-stat-value {
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.52rem;
+  font-weight: 700;
   color: var(--ft-text-title);
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -222,7 +233,9 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 8px;
-  margin-top: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ft-border-subtle);
 }
 
 .ft-stat-badge {
@@ -264,8 +277,8 @@
    ========================================= */
 .ft-dashboard-main-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 20px;
+  grid-template-columns: 1.58fr 1fr;
+  gap: 24px;
   align-items: start;
 }
 
@@ -279,7 +292,7 @@
 .ft-grid-col-right {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 /* Chart Controls */
@@ -548,15 +561,17 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  background-color: var(--ft-bg-subtle);
+  gap: 14px;
+  background-color: var(--ft-bg-body);
+  border: 1px solid var(--ft-border-subtle);
   border-radius: var(--ft-radius-md);
-  padding: 10px 14px;
+  padding: 14px 16px;
 }
 
 .ft-savings-amt-col {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .ft-savings-amt-right {
@@ -569,9 +584,10 @@
 }
 
 .ft-savings-amt-val {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
 }
 
 .ft-savings-collected {
@@ -756,12 +772,13 @@
 
 /* Budget meter */
 .ft-budget-meter-wrap {
-  background-color: var(--ft-bg-subtle);
+  background-color: var(--ft-bg-body);
+  border: 1px solid var(--ft-border-subtle);
   border-radius: var(--ft-radius-md);
-  padding: 14px 16px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .ft-budget-meter-header {
@@ -981,7 +998,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--ft-border-subtle);
   transition: background 0.15s ease;
 }
@@ -1059,8 +1076,9 @@
 }
 
 .ft-tx-amount {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -1146,10 +1164,10 @@
   background-color: var(--ft-bg-surface);
   border: 1px solid var(--ft-border);
   border-radius: var(--ft-radius-lg);
-  padding: 16px 20px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   box-shadow: var(--ft-shadow-xs);
 }
 
@@ -1351,6 +1369,7 @@
 
 .ft-tx-sum-value {
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--ft-text-title);
 }
 
@@ -1479,8 +1498,10 @@
 }
 
 .ft-cat-section-title {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-family: var(--ft-font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--ft-text-title);
 }
 
@@ -1958,7 +1979,7 @@
 .ft-analytics-page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 28px;
 }
 
 .ft-analytics-header-actions {
@@ -2079,8 +2100,10 @@
 }
 
 .ft-comparison-current {
-  font-size: 1.3rem;
-  font-weight: 800;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
   color: var(--ft-text-title);
   line-height: 1.2;
 }
@@ -2992,17 +3015,18 @@
   .ft-page-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 4px;
   }
 
   .ft-page-title {
-    font-size: 1.25rem;
+    font-size: 1.42rem;
   }
 
   .ft-page-subtitle {
-    font-size: 0.8rem;
-    line-height: 1.35;
+    font-size: 0.84rem;
+    line-height: 1.48;
   }
 
   /* Dashboard Header */
@@ -3016,11 +3040,11 @@
   }
 
   .ft-greeting-title {
-    font-size: 1.2rem;
+    font-size: 1.45rem;
   }
 
   .ft-greeting-sub {
-    font-size: 0.8rem;
+    font-size: 0.84rem;
   }
 
   .ft-dashboard-add-btn {
