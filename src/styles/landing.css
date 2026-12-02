@@ -162,7 +162,10 @@ html {
 
 @media (max-width: 1080px) {
   .ft-nav-menu {
-    gap: 20px;
+    gap: 18px;
+  }
+  .ft-landing-navbar .ft-nav-link {
+    font-size: 0.89rem;
   }
 }
 
@@ -2013,5 +2016,407 @@ html {
     flex-direction: column;
     gap: 10px;
     text-align: center;
+  }
+}
+
+/* ==========================================================================
+   9. PREVIEW APLIKASI SECTION (Editorial Alternating Showcase)
+   ========================================================================== */
+.ft-app-preview-section {
+  padding: 108px 0;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--ft-border-subtle);
+  width: 100%;
+}
+
+.ft-app-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.ft-app-preview-row {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+  padding-top: 48px;
+  border-top: 1px solid var(--ft-border);
+}
+
+.ft-app-preview-row:first-child {
+  padding-top: 40px;
+}
+
+.ft-app-preview-row.is-reversed .ft-app-preview-copy {
+  order: 2;
+}
+
+.ft-app-preview-row.is-reversed .ft-app-preview-visual {
+  order: 1;
+}
+
+.ft-app-preview-copy {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+}
+
+.ft-app-preview-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.ft-app-preview-index {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ft-text-light);
+  padding-right: 12px;
+  border-right: 1px solid var(--ft-border);
+}
+
+.ft-app-preview-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ft-primary);
+}
+
+.ft-app-preview-title {
+  font-family: var(--ft-font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--ft-text-title);
+  margin: 0 0 14px 0;
+}
+
+.ft-app-preview-desc {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ft-text-muted);
+  margin: 0 0 22px 0;
+}
+
+.ft-app-preview-highlights {
+  list-style: none;
+  padding: 16px 0 0 0;
+  margin: 0;
+  border-top: 1px solid var(--ft-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ft-app-preview-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ft-text-title);
+}
+
+.ft-app-preview-highlights li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--ft-primary);
+  flex-shrink: 0;
+}
+
+.ft-app-preview-visual {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  padding: 0 12px 12px 0;
+}
+
+.ft-app-preview-visual::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  border: 1px solid var(--ft-primary-border);
+  border-radius: 16px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ft-app-preview-frame {
+  position: relative;
+  z-index: 1;
+  background-color: #FFFFFF;
+  border: 1px solid var(--ft-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.1), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ft-app-preview-row:hover .ft-app-preview-frame {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -14px rgba(15, 23, 42, 0.14), 0 6px 14px -4px rgba(15, 23, 42, 0.05);
+}
+
+.ft-app-preview-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background-color: #F8FAFC;
+  border-bottom: 1px solid var(--ft-border-subtle);
+}
+
+.ft-app-preview-route {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ft-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.ft-app-preview-img-wrap {
+  width: 100%;
+  background-color: #FFFFFF;
+  overflow: hidden;
+}
+
+.ft-app-preview-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 960px) {
+  .ft-app-preview-section {
+    padding: 76px 0;
+  }
+  .ft-app-preview-list {
+    gap: 52px;
+  }
+  .ft-app-preview-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 36px;
+  }
+  .ft-app-preview-row.is-reversed .ft-app-preview-copy,
+  .ft-app-preview-row.is-reversed .ft-app-preview-visual {
+    order: initial;
+  }
+}
+
+@media (max-width: 600px) {
+  .ft-app-preview-section {
+    padding: 58px 0;
+  }
+  .ft-app-preview-list {
+    gap: 40px;
+  }
+  .ft-app-preview-row {
+    gap: 22px;
+    padding-top: 28px;
+  }
+  .ft-app-preview-visual {
+    padding: 0 8px 8px 0;
+  }
+  .ft-app-preview-visual::after {
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+  }
+  .ft-app-preview-chrome {
+    padding: 8px 12px;
+  }
+}
+
+/* ==========================================================================
+   10. FAQ SECTION (Editorial Accordion)
+   ========================================================================== */
+.ft-faq-section {
+  padding: 108px 0 48px;
+  background-color: #FFFFFF;
+  width: 100%;
+}
+
+.ft-faq-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.ft-faq-intro {
+  text-align: left;
+}
+
+.ft-faq-intro .ft-section-title {
+  margin-bottom: 16px;
+}
+
+.ft-faq-intro-desc {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ft-text-muted);
+  max-width: 360px;
+  margin: 0;
+}
+
+.ft-faq-list {
+  border-top: 1px solid var(--ft-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-faq-item {
+  border-bottom: 1px solid var(--ft-border);
+  transition: background-color 0.2s ease;
+}
+
+.ft-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 4px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ft-text-title);
+  transition: color 0.2s ease;
+}
+
+.ft-faq-trigger:hover {
+  color: var(--ft-primary);
+}
+
+.ft-faq-trigger:focus-visible {
+  outline: 2px solid var(--ft-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.ft-faq-trigger-left {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ft-faq-index {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ft-text-light);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.ft-faq-item.is-open .ft-faq-index {
+  color: var(--ft-primary);
+}
+
+.ft-faq-question {
+  font-family: var(--ft-font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.ft-faq-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--ft-border);
+  background-color: #FFFFFF;
+  color: var(--ft-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+
+.ft-faq-item.is-open .ft-faq-icon {
+  transform: rotate(180deg);
+  background-color: var(--ft-primary-light);
+  border-color: var(--ft-primary-border);
+  color: var(--ft-primary);
+}
+
+.ft-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ft-faq-item.is-open .ft-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.ft-faq-panel-inner {
+  overflow: hidden;
+}
+
+.ft-faq-answer {
+  padding: 0 44px 22px 34px;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--ft-text-muted);
+}
+
+@media (max-width: 960px) {
+  .ft-faq-section {
+    padding: 76px 0 36px;
+  }
+  .ft-faq-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .ft-faq-intro-desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .ft-faq-section {
+    padding: 58px 0 28px;
+  }
+  .ft-faq-trigger {
+    padding: 18px 2px;
+    gap: 12px;
+  }
+  .ft-faq-trigger-left {
+    gap: 12px;
+  }
+  .ft-faq-question {
+    font-size: 1.05rem;
+  }
+  .ft-faq-answer {
+    padding: 0 12px 18px 28px;
+    font-size: 0.88rem;
   }
 }

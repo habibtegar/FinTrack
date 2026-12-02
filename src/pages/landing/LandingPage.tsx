@@ -2,8 +2,10 @@ import React from 'react';
 import { LandingNavbar } from './components/LandingNavbar';
 import { HeroSection } from './components/HeroSection';
 import { FeaturesSection } from './components/FeaturesSection';
+import { AppPreviewSection } from './components/AppPreviewSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { AboutSection } from './components/AboutSection';
+import { FaqSection } from './components/FaqSection';
 import { CtaSection } from './components/CtaSection';
 import { LandingFooter } from './components/LandingFooter';
 import { scrollToSection } from '../../utils/navigation';
@@ -45,13 +47,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* 3. Fitur Unggulan Section */}
         <FeaturesSection />
 
-        {/* 4. Cara Kerja Section */}
+        {/* 4. Preview Aplikasi Section */}
+        <AppPreviewSection />
+
+        {/* 5. Cara Kerja Section */}
         <HowItWorksSection />
 
         {/* 6. Tentang Section */}
         <AboutSection />
 
-        {/* 7. Call To Action Section */}
+        {/* 7. FAQ Section */}
+        <FaqSection />
+
+        {/* 8. Call To Action Section */}
         <CtaSection
           onRegister={onRegister}
           onLogin={onLogin}
