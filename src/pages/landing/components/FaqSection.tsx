@@ -58,7 +58,7 @@ export const FaqSection: React.FC = () => {
       <div className="ft-landing-container">
         <div className="ft-faq-grid">
           {/* Left Editorial Intro */}
-          <div className="ft-faq-intro">
+          <div className="ft-faq-intro ft-reveal">
             <span className="ft-eyebrow">FAQ</span>
             <h2 className="ft-section-title">
               Pertanyaan yang{' '}
@@ -71,7 +71,12 @@ export const FaqSection: React.FC = () => {
           </div>
 
           {/* Right Accordion List */}
-          <div className="ft-faq-list" role="region" aria-label="Daftar Pertanyaan Umum">
+          <div
+            className="ft-faq-list ft-reveal"
+            style={{ '--ft-reveal-delay': '80ms' } as React.CSSProperties}
+            role="region"
+            aria-label="Daftar Pertanyaan Umum"
+          >
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openId === item.id;
               return (

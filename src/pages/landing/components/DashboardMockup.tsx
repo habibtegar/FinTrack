@@ -31,9 +31,10 @@ export const DashboardMockup: React.FC = () => {
             <span className="ft-mockup-dot green" />
           </div>
           <div className="ft-mockup-window-title">
-            <span style={{ color: '#10B981' }}>●</span> app.fintrack.id/dashboard
+            <span className="ft-mockup-window-dot" aria-hidden="true" />
+            <span>Tampilan Dashboard</span>
           </div>
-          <div className="ft-mockup-window-badge">Live System</div>
+          <div className="ft-mockup-window-badge">Preview Dashboard</div>
         </div>
 
         {/* Mockup Body */}

@@ -43,7 +43,7 @@ export const FeaturesSection: React.FC = () => {
       icon: <PiggyBank size={24} />,
       title: 'Target Tabungan',
       description:
-        'Rencanakan dana darurat, liburan, atau gadget impian Anda. Pantau persentase pencapaian secara berkala hingga tujuan tabungan tercapai 100%.',
+        'Rencanakan dana darurat, liburan, atau kebutuhan impian Anda. Pantau progres dan persentase tabungan secara berkala untuk membantu menjaga konsistensi rencana finansial.',
     },
     {
       id: 'recurring',
@@ -64,8 +64,8 @@ export const FeaturesSection: React.FC = () => {
   return (
     <section id="fitur" className="ft-features-section">
       <div className="ft-landing-container">
-        {/* Editorial Split Section Header */}
-        <div className="ft-section-header ft-section-header-split">
+        {/* Section Header */}
+        <div className="ft-section-header ft-section-header-split ft-reveal">
           <div className="ft-section-header-left">
             <span className="ft-eyebrow">Fitur Unggulan</span>
             <h2 className="ft-section-title">
@@ -82,7 +82,11 @@ export const FeaturesSection: React.FC = () => {
         {/* 6 Feature Cards Grid */}
         <div className="ft-features-grid">
           {features.map((item, idx) => (
-            <div key={item.id} className="ft-feature-card">
+            <div
+              key={item.id}
+              className="ft-feature-card ft-reveal"
+              style={{ '--ft-reveal-delay': `${idx * 65}ms` } as React.CSSProperties}
+            >
               <div className="ft-feature-card-top">
                 <div className="ft-feature-icon-wrap">{item.icon}</div>
                 <span className="ft-feature-index">

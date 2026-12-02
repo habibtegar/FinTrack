@@ -30,7 +30,7 @@ export const HowItWorksSection: React.FC = () => {
     <section id="cara-kerja" className="ft-how-section">
       <div className="ft-landing-container">
         {/* Editorial Split Section Header */}
-        <div className="ft-section-header ft-section-header-split">
+        <div className="ft-section-header ft-section-header-split ft-reveal">
           <div className="ft-section-header-left">
             <span className="ft-eyebrow">Cara Kerja</span>
             <h2 className="ft-section-title">
@@ -46,8 +46,12 @@ export const HowItWorksSection: React.FC = () => {
 
         {/* Hairline-Divided Editorial Steps Grid */}
         <div className="ft-steps-grid">
-          {steps.map((item) => (
-            <div key={item.step} className="ft-step-card">
+          {steps.map((item, idx) => (
+            <div
+              key={item.step}
+              className="ft-step-card ft-reveal"
+              style={{ '--ft-reveal-delay': `${idx * 85}ms` } as React.CSSProperties}
+            >
               <div className="ft-step-top-row">
                 <div className="ft-step-icon-wrap">{item.icon}</div>
                 <span className="ft-step-index">{item.step}</span>

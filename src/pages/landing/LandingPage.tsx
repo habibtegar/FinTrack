@@ -9,6 +9,12 @@ import { FaqSection } from './components/FaqSection';
 import { CtaSection } from './components/CtaSection';
 import { LandingFooter } from './components/LandingFooter';
 import { scrollToSection } from '../../utils/navigation';
+import { useLandingScrollReveal } from '../../hooks/useLandingScrollReveal';
+import {
+  useDocumentSeo,
+  DEFAULT_LANDING_TITLE,
+  DEFAULT_LANDING_DESCRIPTION,
+} from '../../hooks/useDocumentSeo';
 
 interface LandingPageProps {
   isAuthenticated: boolean;
@@ -23,6 +29,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onRegister,
   onDashboard,
 }) => {
+  useDocumentSeo({
+    title: DEFAULT_LANDING_TITLE,
+    description: DEFAULT_LANDING_DESCRIPTION,
+    robots: 'index, follow',
+    canonicalPath: '/',
+  });
+  useLandingScrollReveal();
+
   const handleExploreFeatures = () => {
     scrollToSection('fitur');
   };

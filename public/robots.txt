@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /dashboard
+Disallow: /app
+
+Sitemap: https://fintrack.vercel.app/sitemap.xml

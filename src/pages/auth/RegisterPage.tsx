@@ -4,8 +4,15 @@ import { FinTrackLogo } from '../../components/common/FinTrackLogo';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
 import { navigateTo } from '../../utils/navigation';
+import { useDocumentSeo } from '../../hooks/useDocumentSeo';
 
 export const RegisterPage: React.FC = () => {
+  useDocumentSeo({
+    title: 'Daftar – FinTrack',
+    robots: 'noindex, nofollow, noarchive',
+    canonicalPath: null,
+  });
+
   const { register, setAuthView, isLoading } = useAuth();
 
   const [name, setName] = useState('');

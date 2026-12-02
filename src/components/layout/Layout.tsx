@@ -11,9 +11,26 @@ import { AnalyticsPage } from '../../pages/AnalyticsPage';
 import { SettingsPage } from '../../pages/SettingsPage';
 import { TransactionModal } from '../transactions/TransactionModal';
 import { ToastContainer } from '../common/ToastContainer';
+import { useDocumentSeo } from '../../hooks/useDocumentSeo';
+
+const PRIVATE_PAGE_TITLES: Record<string, string> = {
+  dashboard: 'Dashboard – FinTrack',
+  transactions: 'Transaksi – FinTrack',
+  calendar: 'Kalender Transaksi – FinTrack',
+  accounts: 'Rekening – FinTrack',
+  categories: 'Kategori – FinTrack',
+  analytics: 'Analisis Keuangan – FinTrack',
+  settings: 'Pengaturan – FinTrack',
+};
 
 export const Layout: React.FC = () => {
   const { currentTab } = useFinance();
+
+  useDocumentSeo({
+    title: PRIVATE_PAGE_TITLES[currentTab] ?? 'Dashboard – FinTrack',
+    robots: 'noindex, nofollow, noarchive',
+    canonicalPath: null,
+  });
 
   const renderCurrentPage = () => {
     switch (currentTab) {

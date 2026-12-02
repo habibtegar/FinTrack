@@ -4,6 +4,7 @@ import { FinTrackLogo } from '../../components/common/FinTrackLogo';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
 import { navigateTo } from '../../utils/navigation';
+import { useDocumentSeo } from '../../hooks/useDocumentSeo';
 
 interface AuthErrorState {
   title: string;
@@ -11,6 +12,12 @@ interface AuthErrorState {
 }
 
 export const LoginPage: React.FC = () => {
+  useDocumentSeo({
+    title: 'Masuk – FinTrack',
+    robots: 'noindex, nofollow, noarchive',
+    canonicalPath: null,
+  });
+
   const { login, setAuthView, isLoading } = useAuth();
 
   const [email, setEmail] = useState('');

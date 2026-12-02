@@ -13,7 +13,7 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
   return (
     <section className="ft-cta-section">
       <div className="ft-landing-container">
-        <div className="ft-cta-card">
+        <div className="ft-cta-card ft-reveal">
           <span className="ft-cta-eyebrow">Mulai Sekarang</span>
           <h2 className="ft-cta-title">
             Mulai Kelola Keuanganmu{' '}

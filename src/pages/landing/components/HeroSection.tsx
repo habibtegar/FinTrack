@@ -16,7 +16,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="ft-landing-container">
         <div className="ft-hero-grid">
           {/* Left Column: Headline & Actions */}
-          <div className="ft-hero-content">
+          <div className="ft-hero-content ft-reveal">
             {/* Subtle Eyebrow Badge with Dot Element */}
             <div className="ft-hero-badge">
               <span className="ft-hero-badge-dot" aria-hidden="true" />
@@ -59,7 +59,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="ft-hero-trust">
               <div className="ft-trust-item">
                 <CheckCircle2 size={16} />
-                <span>100% Gratis & Tanpa Biaya</span>
+                <span>100% Gratis</span>
               </div>
               <div className="ft-trust-item">
                 <CheckCircle2 size={16} />
@@ -73,7 +73,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* Right Column: Visual Dashboard Mockup */}
-          <div className="ft-hero-mockup-col">
+          <div
+            className="ft-hero-mockup-col ft-reveal"
+            style={{ '--ft-reveal-delay': '120ms' } as React.CSSProperties}
+          >
             <DashboardMockup />
           </div>
         </div>

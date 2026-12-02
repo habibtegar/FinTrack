@@ -10,6 +10,14 @@ interface LandingNavbarProps {
   onDashboard: () => void;
 }
 
+const NAV_ITEMS = [
+  { id: 'beranda', label: 'Beranda' },
+  { id: 'fitur', label: 'Fitur' },
+  { id: 'preview-aplikasi', label: 'Preview' },
+  { id: 'cara-kerja', label: 'Cara Kerja' },
+  { id: 'tentang', label: 'Tentang' },
+] as const;
+
 export const LandingNavbar: React.FC<LandingNavbarProps> = ({
   isAuthenticated,
   onLogin,
@@ -18,16 +26,44 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('beranda');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const updateNavbarState = () => {
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 20);
+
+      if (scrollY < 100) {
+        setActiveSection('beranda');
+        return;
+      }
+
+      const viewportProbe = scrollY + 140;
+      let currentActive = 'beranda';
+
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const sectionTop = el.getBoundingClientRect().top + window.scrollY;
+        if (viewportProbe >= sectionTop) {
+          currentActive = item.id;
+        }
+      }
+
+      setActiveSection(currentActive);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    updateNavbarState();
+    window.addEventListener('scroll', updateNavbarState, { passive: true });
+    window.addEventListener('resize', updateNavbarState, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateNavbarState);
+      window.removeEventListener('resize', updateNavbarState);
+    };
   }, []);
 
   const handleNavClick = (sectionId: string) => {
+    setActiveSection(sectionId);
     setIsMobileMenuOpen(false);
     scrollToSection(sectionId);
   };
@@ -53,41 +89,20 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
 
           {/* Desktop Navigation Links */}
           <nav className="ft-nav-menu" aria-label="Navigasi Utama">
-            <button
-              type="button"
-              className="ft-nav-link"
-              onClick={() => handleNavClick('beranda')}
-            >
-              Beranda
-            </button>
-            <button
-              type="button"
-              className="ft-nav-link"
-              onClick={() => handleNavClick('fitur')}
-            >
-              Fitur
-            </button>
-            <button
-              type="button"
-              className="ft-nav-link"
-              onClick={() => handleNavClick('preview-aplikasi')}
-            >
-              Preview Aplikasi
-            </button>
-            <button
-              type="button"
-              className="ft-nav-link"
-              onClick={() => handleNavClick('cara-kerja')}
-            >
-              Cara Kerja
-            </button>
-            <button
-              type="button"
-              className="ft-nav-link"
-              onClick={() => handleNavClick('tentang')}
-            >
-              Tentang
-            </button>
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`ft-nav-link ${isActive ? 'active' : ''}`}
+                  onClick={() => handleNavClick(item.id)}
+                  aria-current={isActive ? 'location' : undefined}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </nav>
 
           {/* Desktop Actions */}
@@ -127,6 +142,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             className="ft-nav-mobile-toggle"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -142,93 +158,63 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             />
             <div className="ft-nav-mobile-menu">
               <ul className="ft-mobile-nav-list">
-              <li>
-                <button
-                  type="button"
-                  className="ft-nav-link"
-                  onClick={() => handleNavClick('beranda')}
-                >
-                  Beranda
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="ft-nav-link"
-                  onClick={() => handleNavClick('fitur')}
-                >
-                  Fitur Unggulan
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="ft-nav-link"
-                  onClick={() => handleNavClick('preview-aplikasi')}
-                >
-                  Preview Aplikasi
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="ft-nav-link"
-                  onClick={() => handleNavClick('cara-kerja')}
-                >
-                  Cara Kerja
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="ft-nav-link"
-                  onClick={() => handleNavClick('tentang')}
-                >
-                  Tentang FinTrack
-                </button>
-              </li>
-            </ul>
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        className={`ft-nav-link ${isActive ? 'active' : ''}`}
+                        onClick={() => handleNavClick(item.id)}
+                        aria-current={isActive ? 'location' : undefined}
+                      >
+                        {item.label}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
 
-            <div className="ft-mobile-actions">
-              {isAuthenticated ? (
-                <button
-                  type="button"
-                  className="ft-btn-nav-primary"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onDashboard();
-                  }}
-                >
-                  <LayoutDashboard size={16} />
-                  Buka Dashboard
-                </button>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    className="ft-btn-nav-ghost"
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      onLogin();
-                    }}
-                  >
-                    Masuk ke Akun
-                  </button>
+              <div className="ft-mobile-actions">
+                {isAuthenticated ? (
                   <button
                     type="button"
                     className="ft-btn-nav-primary"
                     onClick={() => {
                       setIsMobileMenuOpen(false);
-                      onRegister();
+                      onDashboard();
                     }}
                   >
-                    Daftar Sekarang
+                    <LayoutDashboard size={16} />
+                    Buka Dashboard
                   </button>
-                </>
-              )}
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="ft-btn-nav-ghost"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        onLogin();
+                      }}
+                    >
+                      Masuk
+                    </button>
+                    <button
+                      type="button"
+                      className="ft-btn-nav-primary"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        onRegister();
+                      }}
+                    >
+                      Daftar
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
-          </div>
-        </>
+          </>
         )}
       </div>
     </header>
