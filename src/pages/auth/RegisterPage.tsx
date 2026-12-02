@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { User, Mail, Lock, Eye, EyeOff, TrendingUp, AlertCircle, ArrowLeft } from 'lucide-react';
+import { User, Mail, Lock, Eye, EyeOff, AlertCircle, ArrowLeft } from 'lucide-react';
+import { FinTrackLogo } from '../../components/common/FinTrackLogo';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
 import { navigateTo } from '../../utils/navigation';
@@ -103,12 +104,13 @@ export const RegisterPage: React.FC = () => {
       <div className="ft-auth-card">
         {/* Brand Header */}
         <div className="ft-auth-header">
-          <div className="ft-auth-brand">
-            <div className="ft-auth-brand-icon">
-              <TrendingUp size={22} />
-            </div>
-            <span className="ft-auth-brand-title">FinTrack</span>
-          </div>
+          <FinTrackLogo
+            variant="full"
+            showSubtitle={false}
+            className="ft-auth-brand"
+            iconClassName="ft-auth-brand-icon"
+            titleClassName="ft-auth-brand-title"
+          />
           <h2 className="ft-auth-title">Daftar Akun Baru</h2>
           <p className="ft-auth-subtitle">
             Mulai kelola perencanaan dan catatan keuangan Anda hari ini.

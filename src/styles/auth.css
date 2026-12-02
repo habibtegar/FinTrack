@@ -120,6 +120,7 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 10px rgba(52, 120, 246, 0.24);
+  overflow: hidden;
 }
 
 .ft-auth-brand-title {

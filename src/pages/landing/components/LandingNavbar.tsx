@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { TrendingUp, Menu, X, LayoutDashboard } from 'lucide-react';
+import { Menu, X, LayoutDashboard } from 'lucide-react';
 import { scrollToSection } from '../../../utils/navigation';
+import { FinTrackLogo } from '../../../components/common/FinTrackLogo';
 
 interface LandingNavbarProps {
   isAuthenticated: boolean;
@@ -42,13 +43,12 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             onClick={() => handleNavClick('beranda')}
             aria-label="FinTrack Beranda"
           >
-            <div className="ft-nav-brand-icon">
-              <TrendingUp size={22} />
-            </div>
-            <div className="ft-nav-brand-text">
-              <span className="ft-nav-brand-title">FinTrack</span>
-              <span className="ft-nav-brand-badge">Personal Finance</span>
-            </div>
+            <FinTrackLogo
+              variant="full"
+              iconClassName="ft-nav-brand-icon"
+              titleClassName="ft-nav-brand-title"
+              subtitleClassName="ft-nav-brand-badge"
+            />
           </button>
 
           {/* Desktop Navigation Links */}

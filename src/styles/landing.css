@@ -100,6 +100,7 @@ html {
   box-shadow: 0 4px 10px rgba(52, 120, 246, 0.25);
   transition: transform 0.2s ease;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .ft-nav-brand:hover .ft-nav-brand-icon {

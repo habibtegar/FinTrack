@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Smartphone,
 } from 'lucide-react';
+import { FinTrackIcon } from '../../../components/common/FinTrackLogo';
 
 export const PreviewSection: React.FC = () => {
   return (
@@ -39,9 +40,9 @@ export const PreviewSection: React.FC = () => {
               <div className="ft-preview-sidebar-brand">
                 <div
                   className="ft-nav-brand-icon"
-                  style={{ width: '32px', height: '32px' }}
+                  style={{ width: '32px', height: '32px', overflow: 'hidden' }}
                 >
-                  <TrendingUp size={18} />
+                  <FinTrackIcon size="100%" />
                 </div>
                 <div>
                   <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0F172A' }}>

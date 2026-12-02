@@ -1,6 +1,6 @@
 import React from 'react';
-import { TrendingUp } from 'lucide-react';
 import { scrollToSection } from '../../../utils/navigation';
+import { FinTrackLogo } from '../../../components/common/FinTrackLogo';
 
 interface LandingFooterProps {
   onLogin: () => void;
@@ -19,15 +19,13 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({
         <div className="ft-footer-top">
           {/* Brand Info */}
           <div className="ft-footer-brand-col">
-            <div className="ft-nav-brand">
-              <div className="ft-nav-brand-icon">
-                <TrendingUp size={20} />
-              </div>
-              <div className="ft-nav-brand-text">
-                <span className="ft-nav-brand-title">FinTrack</span>
-                <span className="ft-nav-brand-badge">Personal Finance</span>
-              </div>
-            </div>
+            <FinTrackLogo
+              variant="full"
+              className="ft-nav-brand"
+              iconClassName="ft-nav-brand-icon"
+              titleClassName="ft-nav-brand-title"
+              subtitleClassName="ft-nav-brand-badge"
+            />
             <p className="ft-footer-desc">
               Aplikasi manajemen keuangan pribadi berbasis web yang dirancang
               minimalis, modern, dan profesional untuk membantu Anda mengontrol

@@ -9,13 +9,13 @@ import {
   Settings,
   User,
   X,
-  TrendingUp,
   LogOut,
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
 import { useAuth } from '../../context/AuthContext';
 import type { NavigationTab } from '../../types/finance';
 import { ConfirmDialog } from '../common/ConfirmDialog';
+import { FinTrackIcon } from '../common/FinTrackLogo';
 
 interface NavItem {
   id: NavigationTab;
@@ -157,8 +157,8 @@ export const Sidebar: React.FC = () => {
         {/* Brand Header */}
         <div className="ft-sidebar-header">
           <div className="ft-brand">
-            <div className="ft-brand-icon">
-              <TrendingUp size={22} className="ft-brand-svg" />
+            <div className="ft-brand-icon" style={{ overflow: 'hidden' }}>
+              <FinTrackIcon size="100%" className="ft-brand-svg" />
             </div>
             <div className="ft-brand-text">
               <span className="ft-brand-title">FinTrack</span>
