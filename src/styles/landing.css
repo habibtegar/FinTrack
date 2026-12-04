@@ -515,11 +515,11 @@ html {
 
 /* Hero Headline */
 .ft-hero-title {
-  font-family: var(--ft-font-serif);
-  font-size: clamp(2.15rem, 3.65vw, 3.3rem);
-  font-weight: 600;
+  font-family: var(--ft-font-sans);
+  font-size: clamp(2.15rem, 3.65vw, 3.2rem);
+  font-weight: 800;
   color: var(--ft-text-title);
-  line-height: 1.14;
+  line-height: 1.16;
   letter-spacing: -0.025em;
   margin: 0 0 22px 0;
   text-wrap: balance;
@@ -527,8 +527,8 @@ html {
 }
 
 .ft-hero-title-highlight {
-  font-style: italic;
-  font-weight: 500;
+  font-style: normal;
+  font-weight: inherit;
   color: var(--ft-primary);
 }
 
@@ -1253,11 +1253,11 @@ html {
 }
 
 .ft-section-title {
-  font-family: var(--ft-font-serif);
-  font-size: clamp(2rem, 3.6vw, 2.85rem);
-  font-weight: 600;
+  font-family: var(--ft-font-sans);
+  font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+  font-weight: 800;
   color: var(--ft-text-title);
-  line-height: 1.14;
+  line-height: 1.18;
   letter-spacing: -0.025em;
   margin: 0 0 18px 0;
   word-break: break-word;
@@ -1985,18 +1985,18 @@ html {
 }
 
 .ft-cta-title {
-  font-family: var(--ft-font-serif);
-  font-size: clamp(1.95rem, 3.4vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1.15;
+  font-family: var(--ft-font-sans);
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.18;
   letter-spacing: -0.025em;
   margin: 0 0 18px 0;
   word-break: break-word;
 }
 
 .ft-cta-title-italic {
-  font-style: italic;
-  font-weight: 500;
+  font-style: normal;
+  font-weight: inherit;
   color: #DBEAFE;
 }
 
