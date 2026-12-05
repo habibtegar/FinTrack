@@ -14,7 +14,7 @@ import {
 import { useFinance } from '../../context/FinanceContext';
 import { useAuth } from '../../context/AuthContext';
 import type { NavigationTab } from '../../types/finance';
-import { ConfirmDialog } from '../common/ConfirmDialog';
+import { LogoutConfirmModal } from '../common/LogoutConfirmModal';
 import { FinTrackIcon } from '../common/FinTrackLogo';
 import { navigateTo } from '../../utils/navigation';
 
@@ -273,14 +273,9 @@ export const Sidebar: React.FC = () => {
         </div>
       </aside>
 
-      {/* Logout Confirmation Dialog */}
-      <ConfirmDialog
+      {/* Logout Confirmation Modal */}
+      <LogoutConfirmModal
         isOpen={isLogoutConfirmOpen}
-        title="Keluar dari Akun"
-        message={`Apakah Anda yakin ingin keluar dari akun FinTrack (${userEmail})? Sesi Anda akan diakhiri.`}
-        confirmLabel="Ya, Keluar"
-        cancelLabel="Batal"
-        variant="danger"
         onConfirm={handleConfirmLogout}
         onCancel={() => setIsLogoutConfirmOpen(false)}
       />

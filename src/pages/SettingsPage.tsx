@@ -6,7 +6,7 @@ import { PreferencesSettings } from '../components/settings/PreferencesSettings'
 import { DataManagement } from '../components/settings/DataManagement';
 import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
-import { ConfirmDialog } from '../components/common/ConfirmDialog';
+import { LogoutConfirmModal } from '../components/common/LogoutConfirmModal';
 import { LogOut, UserCheck, Mail, ShieldCheck } from 'lucide-react';
 
 export const SettingsPage: React.FC = () => {
@@ -77,14 +77,9 @@ export const SettingsPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Dialog Konfirmasi Logout */}
-      <ConfirmDialog
+      {/* Modal Konfirmasi Logout */}
+      <LogoutConfirmModal
         isOpen={isLogoutConfirmOpen}
-        title="Keluar dari Akun"
-        message={`Apakah Anda yakin ingin keluar dari akun FinTrack (${userEmail})? Sesi Anda pada perangkat ini akan diakhiri.`}
-        confirmLabel="Ya, Keluar"
-        cancelLabel="Batal"
-        variant="danger"
         onConfirm={handleConfirmLogout}
         onCancel={() => setIsLogoutConfirmOpen(false)}
       />

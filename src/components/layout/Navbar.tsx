@@ -3,7 +3,7 @@ import { Menu, Bell, Check, Sparkles, ChevronDown, User, LogOut, ShieldCheck } f
 import { useFinance } from '../../context/FinanceContext';
 import { useAuth } from '../../context/AuthContext';
 import { formatDate, getTodayDateString } from '../../utils/formatters';
-import { ConfirmDialog } from '../common/ConfirmDialog';
+import { LogoutConfirmModal } from '../common/LogoutConfirmModal';
 
 const TAB_TITLES: Record<string, { title: string; subtitle: string }> = {
   dashboard: {
@@ -279,14 +279,9 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Dialog Konfirmasi Logout dari Navbar */}
-      <ConfirmDialog
+      {/* Modal Konfirmasi Logout dari Navbar */}
+      <LogoutConfirmModal
         isOpen={isLogoutConfirmOpen}
-        title="Keluar dari Akun"
-        message={`Apakah Anda yakin ingin keluar dari akun FinTrack (${userEmail})? Sesi Anda pada perangkat ini akan diakhiri.`}
-        confirmLabel="Ya, Keluar"
-        cancelLabel="Batal"
-        variant="danger"
         onConfirm={handleConfirmLogout}
         onCancel={() => setIsLogoutConfirmOpen(false)}
       />

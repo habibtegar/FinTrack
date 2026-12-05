@@ -674,6 +674,173 @@
 }
 
 /* =========================================
+   LOGOUT CONFIRMATION MODAL
+   ========================================= */
+.ft-logout-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: ftLogoutFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ft-logout-modal-container {
+  background-color: var(--ft-bg-surface);
+  border-radius: var(--ft-radius-xl);
+  border: 1px solid var(--ft-border);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18), 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+  width: 100%;
+  max-width: 440px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: ftLogoutScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ft-logout-modal-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--ft-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ft-logout-modal-title {
+  font-family: var(--ft-font-sans);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ft-text-title);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.ft-logout-modal-body {
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ft-logout-modal-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ft-radius-full);
+  background-color: var(--ft-expense-light);
+  color: var(--ft-expense);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ft-logout-modal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ft-logout-modal-question {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ft-text-title);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.ft-logout-modal-desc {
+  font-size: 0.87rem;
+  color: var(--ft-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.ft-logout-modal-footer {
+  padding: 16px 24px;
+  background-color: var(--ft-bg-surface);
+  border-top: 1px solid var(--ft-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@keyframes ftLogoutFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ftLogoutScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 580px) {
+  .ft-logout-modal-overlay {
+    padding: 16px;
+  }
+
+  .ft-logout-modal-container {
+    border-radius: var(--ft-radius-lg);
+  }
+
+  .ft-logout-modal-header {
+    padding: 16px 20px 14px;
+  }
+
+  .ft-logout-modal-title {
+    font-size: 1.05rem;
+  }
+
+  .ft-logout-modal-body {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .ft-logout-modal-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ft-logout-modal-question {
+    font-size: 0.92rem;
+  }
+
+  .ft-logout-modal-desc {
+    font-size: 0.84rem;
+  }
+
+  .ft-logout-modal-footer {
+    padding: 14px 20px;
+    flex-direction: row;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-logout-modal-overlay,
+  .ft-logout-modal-container {
+    animation: none;
+  }
+}
+
+/* =========================================
    EMPTY STATE
    ========================================= */
 .ft-empty-state {
