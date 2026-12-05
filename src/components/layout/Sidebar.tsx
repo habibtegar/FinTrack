@@ -16,6 +16,7 @@ import { useAuth } from '../../context/AuthContext';
 import type { NavigationTab } from '../../types/finance';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { FinTrackIcon } from '../common/FinTrackLogo';
+import { navigateTo } from '../../utils/navigation';
 
 interface NavItem {
   id: NavigationTab;
@@ -135,6 +136,11 @@ export const Sidebar: React.FC = () => {
     setIsMobileSidebarOpen(false);
   };
 
+  const handleLogoClick = () => {
+    setIsMobileSidebarOpen(false);
+    navigateTo('/');
+  };
+
   const handleConfirmLogout = () => {
     setIsLogoutConfirmOpen(false);
     logout();
@@ -156,7 +162,13 @@ export const Sidebar: React.FC = () => {
       <aside className={`ft-sidebar ${isMobileSidebarOpen ? 'ft-sidebar-open' : ''}`}>
         {/* Brand Header */}
         <div className="ft-sidebar-header">
-          <div className="ft-brand">
+          <button
+            type="button"
+            className="ft-brand"
+            onClick={handleLogoClick}
+            title="Kembali ke Halaman Utama FinTrack"
+            aria-label="Kembali ke Halaman Utama FinTrack"
+          >
             <div className="ft-brand-icon" style={{ overflow: 'hidden' }}>
               <FinTrackIcon size="100%" className="ft-brand-svg" />
             </div>
@@ -164,7 +176,7 @@ export const Sidebar: React.FC = () => {
               <span className="ft-brand-title">FinTrack</span>
               <span className="ft-brand-sub">Personal Finance</span>
             </div>
-          </div>
+          </button>
           <button
             type="button"
             className="ft-sidebar-close-btn"

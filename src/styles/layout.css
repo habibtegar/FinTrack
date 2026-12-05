@@ -36,6 +36,28 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: var(--ft-radius-md);
+  padding: 6px 8px;
+  margin: -6px -8px;
+  user-select: none;
+  transition: background-color 0.2s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ft-brand:hover {
+  background-color: var(--ft-bg-subtle);
+}
+
+.ft-brand:focus-visible {
+  outline: 2px solid var(--ft-primary);
+  outline-offset: 2px;
+}
+
+.ft-brand:active {
+  transform: scale(0.98);
 }
 
 .ft-brand-icon {
@@ -48,6 +70,12 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 10px rgba(52, 120, 246, 0.28);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.ft-brand:hover .ft-brand-icon {
+  transform: scale(1.04);
+  box-shadow: 0 6px 14px rgba(52, 120, 246, 0.34);
 }
 
 .ft-brand-text {
@@ -61,6 +89,11 @@
   color: var(--ft-text-title);
   letter-spacing: -0.02em;
   line-height: 1.15;
+  transition: color 0.2s ease;
+}
+
+.ft-brand:hover .ft-brand-title {
+  color: var(--ft-primary);
 }
 
 .ft-brand-sub {
